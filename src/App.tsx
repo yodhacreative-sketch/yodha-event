@@ -424,20 +424,22 @@ export const App: React.FC = () => {
         ? "bg-gradient-to-br from-[#FAF8FD] via-[#F4F9FD] to-[#FFF9F2] text-slate-800"
         : "bg-gradient-to-br from-[#F4FAF6] via-[#FFFFFF] to-[#EAF5EE] text-emerald-950"
     }`}>
-      {/* Top Header */}
-      <Header
-        weddingConfig={weddingConfig}
-        partyConfig={partyConfig}
-        themeMode={themeMode}
-        customDesign={activeCustomDesign}
-        soundEnabled={boothSettings.soundEnabled}
-        onToggleSound={() =>
-          handleSaveBooth({ ...boothSettings, soundEnabled: !boothSettings.soundEnabled })
-        }
-        isFullscreen={isFullscreen}
-        onToggleFullscreen={toggleFullscreen}
-        onOpenAdmin={() => setIsAdminOpen(true)}
-      />
+      {/* Top Header (Hidden on shoot screen) */}
+      {currentScreen !== "shoot" && (
+        <Header
+          weddingConfig={weddingConfig}
+          partyConfig={partyConfig}
+          themeMode={themeMode}
+          customDesign={activeCustomDesign}
+          soundEnabled={boothSettings.soundEnabled}
+          onToggleSound={() =>
+            handleSaveBooth({ ...boothSettings, soundEnabled: !boothSettings.soundEnabled })
+          }
+          isFullscreen={isFullscreen}
+          onToggleFullscreen={toggleFullscreen}
+          onOpenAdmin={() => setIsAdminOpen(true)}
+        />
+      )}
 
       {/* Main Dynamic Viewport */}
       <main className="flex-1 min-h-0 flex flex-col justify-center relative z-10 overflow-hidden">
@@ -558,24 +560,26 @@ export const App: React.FC = () => {
       </main>
 
       {/* Footer subtle brand */}
-      {/* Footer Info */}
-      <footer className={`w-full py-2 px-3 sm:px-6 flex items-center justify-between text-[10px] sm:text-[11px] select-none z-10 border-t ${
-        isParty
-          ? "bg-white/85 backdrop-blur-md border-purple-200/70 text-purple-950 font-semibold shadow-sm"
-          : "bg-white/85 backdrop-blur-md border-emerald-100 text-emerald-900 font-semibold shadow-sm"
-      }`}>
-        <span className={`hidden sm:inline ${isParty ? "font-mono font-bold text-[#0094B4]" : "font-mono font-bold text-emerald-700"}`}>
-          {isParty ? partyConfig.hashtag : weddingConfig.hashtag}
-        </span>
-        <span className={`italic text-center truncate mx-auto px-2 max-w-[280px] sm:max-w-none ${
-          isParty ? "font-sans font-bold text-[#622599]" : "font-serif text-emerald-800 font-medium"
+      {/* Footer Info (Hidden on shoot screen) */}
+      {currentScreen !== "shoot" && (
+        <footer className={`w-full py-2 px-3 sm:px-6 flex items-center justify-between text-[10px] sm:text-[11px] select-none z-10 border-t ${
+          isParty
+            ? "bg-white/85 backdrop-blur-md border-purple-200/70 text-purple-950 font-semibold shadow-sm"
+            : "bg-white/85 backdrop-blur-md border-emerald-100 text-emerald-900 font-semibold shadow-sm"
         }`}>
-          {isParty ? partyConfig.footerText : weddingConfig.footerText}
-        </span>
-        <span className={`hidden sm:inline ${isParty ? "text-[#EF5000] font-black" : "text-emerald-700 font-bold"}`}>
-          {isParty ? (partyConfig.eventName || "RAIMUNA CABANG V BANJARNEGARA") : "Yodha Wedding Photobooth"}
-        </span>
-      </footer>
+          <span className={`hidden sm:inline ${isParty ? "font-mono font-bold text-[#0094B4]" : "font-mono font-bold text-emerald-700"}`}>
+            {isParty ? partyConfig.hashtag : weddingConfig.hashtag}
+          </span>
+          <span className={`italic text-center truncate mx-auto px-2 max-w-[280px] sm:max-w-none ${
+            isParty ? "font-sans font-bold text-[#622599]" : "font-serif text-emerald-800 font-medium"
+          }`}>
+            {isParty ? partyConfig.footerText : weddingConfig.footerText}
+          </span>
+          <span className={`hidden sm:inline ${isParty ? "text-[#EF5000] font-black" : "text-emerald-700 font-bold"}`}>
+            {isParty ? (partyConfig.eventName || "RAIMUNA CABANG V BANJARNEGARA") : "Yodha Wedding Photobooth"}
+          </span>
+        </footer>
+      )}
 
       {/* Admin Settings Modal (Lazy Loaded) */}
       {isAdminOpen && (
