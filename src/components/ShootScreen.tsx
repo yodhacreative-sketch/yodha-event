@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Camera, FlipHorizontal, RefreshCw, RotateCw, Sparkles, CheckCircle2, Maximize, Minimize, ArrowLeft } from "lucide-react";
+import { Camera, RefreshCw, Sparkles, CheckCircle2, Maximize, Minimize, ArrowLeft } from "lucide-react";
 import { LayoutConfig, PartyConfig, PhotoBox, ThemeMode, WeddingConfig, WeddingFramePreset } from "../types";
 import { soundFx } from "../lib/audio";
 import { calculateTargetPhotoRatio, getDefaultBoxesForLayout, getBoxShotIndex } from "../lib/frameLayouts";
@@ -566,37 +566,6 @@ export const ShootScreen: React.FC<ShootScreenProps> = ({
                 />
               ))}
             </div>
-          </div>
-
-          {/* Camera Rotation & Mirror Quick Buttons */}
-          <div className="flex items-center gap-1.5">
-            {onChangeCameraRotation && (
-              <button
-                onClick={() => {
-                  soundFx.playChime();
-                  const next = (
-                    cameraRotation === 0 ? 90 : cameraRotation === 90 ? 180 : cameraRotation === 180 ? 270 : 0
-                  ) as 0 | 90 | 180 | 270;
-                  onChangeCameraRotation(next);
-                }}
-                className="bg-black/65 backdrop-blur-md border border-white/20 hover:bg-black/85 text-white px-2 py-0.5 rounded text-[10px] flex items-center gap-1 shadow cursor-pointer font-mono"
-                title="Putar Kamera"
-              >
-                <RotateCw size={10} />
-                <span>{cameraRotation}°</span>
-              </button>
-            )}
-            <button
-              onClick={() => {
-                soundFx.playChime();
-                setMirror(!mirror);
-              }}
-              className="bg-black/65 backdrop-blur-md border border-white/20 hover:bg-black/85 text-white px-2 py-0.5 rounded text-[10px] flex items-center gap-1 shadow cursor-pointer font-mono"
-              title="Cermin / Flip Kamera"
-            >
-              <FlipHorizontal size={11} />
-              <span>{mirror ? "MIRROR" : "NORMAL"}</span>
-            </button>
           </div>
         </div>
       </div>
