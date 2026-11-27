@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Camera, FlipHorizontal, RefreshCw, RotateCw, Sparkles, CheckCircle2, Maximize, Minimize } from "lucide-react";
+import { Camera, FlipHorizontal, RefreshCw, RotateCw, Sparkles, CheckCircle2, Maximize, Minimize, ArrowLeft } from "lucide-react";
 import { LayoutConfig, PartyConfig, PhotoBox, ThemeMode, WeddingConfig, WeddingFramePreset } from "../types";
 import { soundFx } from "../lib/audio";
 import { calculateTargetPhotoRatio, getDefaultBoxesForLayout, getBoxShotIndex } from "../lib/frameLayouts";
@@ -603,17 +603,17 @@ export const ShootScreen: React.FC<ShootScreenProps> = ({
 
       {/* ================= 3. BOTTOM OVERLAY ROW ================= */}
       <div className="relative z-20 flex items-center justify-between p-3 sm:p-6 w-full pointer-events-auto">
-        {/* Bottom-Left: ◀ KEMBALI Button */}
+        {/* Bottom-Left: Kembali Button */}
         <button
           onClick={() => {
             soundFx.playChime();
             onBack();
           }}
           disabled={isShooting}
-          className="bg-sky-200/90 hover:bg-sky-100 text-stone-900 border-2 border-stone-800 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-md font-mono font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg flex items-center gap-1.5 cursor-pointer disabled:opacity-40 transition-transform hover:scale-105 active:scale-95"
+          className="bg-black/65 hover:bg-black/85 backdrop-blur-md border border-white/25 hover:border-emerald-400 text-white hover:text-emerald-300 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full font-sans font-semibold text-xs sm:text-sm tracking-wide shadow-xl flex items-center gap-2 cursor-pointer disabled:opacity-40 transition-all hover:scale-105 active:scale-95"
         >
-          <span>◀</span>
-          <span>KEMBALI</span>
+          <ArrowLeft size={16} className="text-emerald-400" />
+          <span>Kembali</span>
         </button>
 
         {/* Bottom-Center: Big White Circular Shutter Button */}
