@@ -473,14 +473,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         {weddingConfig.brideName} & {weddingConfig.groomName}
       </h1>
 
-      {/* Date & Hashtag */}
-      <div className="flex items-center justify-center gap-2 mt-2 mb-8 flex-wrap">
-        <span className="px-4 py-1 rounded-full bg-white border border-emerald-200 text-emerald-800 font-cinzel text-xs sm:text-sm tracking-[0.15em] uppercase shadow-xs">
+      {/* Date */}
+      <div className="flex items-center justify-center mt-2 mb-8">
+        <span className="px-5 py-1.5 rounded-full bg-white/95 border border-emerald-200 text-emerald-800 font-cinzel text-xs sm:text-sm tracking-[0.2em] uppercase shadow-xs">
           {weddingConfig.weddingDate || (weddingConfig as any).eventDate || "28 November 2026"}
-        </span>
-        <span className="text-emerald-400">•</span>
-        <span className="px-4 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-sans text-xs sm:text-sm font-semibold shadow-xs">
-          {weddingConfig.hashtag || "#YunitaDafiWedding"}
         </span>
       </div>
 
