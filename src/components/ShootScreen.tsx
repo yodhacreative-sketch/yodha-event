@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Camera, FlipHorizontal, RefreshCw, RotateCw, Sparkles, CheckCircle2, ArrowLeft } from "lucide-react";
+import { Camera, FlipHorizontal, RefreshCw, RotateCw, Sparkles, CheckCircle2, Maximize, Minimize } from "lucide-react";
 import { LayoutConfig, PartyConfig, PhotoBox, ThemeMode, WeddingConfig, WeddingFramePreset } from "../types";
 import { soundFx } from "../lib/audio";
 import { calculateTargetPhotoRatio, getDefaultBoxesForLayout, getBoxShotIndex } from "../lib/frameLayouts";
@@ -51,6 +51,25 @@ export const ShootScreen: React.FC<ShootScreenProps> = ({
   const [isFlashing, setIsFlashing] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [frameNaturalRatio, setFrameNaturalRatio] = useState<number | null>(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  // Monitor fullscreen state
+  useEffect(() => {
+    const handleFsChange = () => {
+      setIsFullscreen(!!document.fullscreenElement);
+    };
+    document.addEventListener("fullscreenchange", handleFsChange);
+    return () => document.removeEventListener("fullscreenchange", handleFsChange);
+  }, []);
+
+  const toggleFullscreen = useCallback(() => {
+    soundFx.playChime();
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+      document.exitFullscreen().catch(() => {});
+    }
+  }, []);
 
   // Measure custom overlay aspect ratio if present
   useEffect(() => {
@@ -266,7 +285,7 @@ export const ShootScreen: React.FC<ShootScreenProps> = ({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isShooting, cameraError, startShootSequence]);
 
-  // Render Frame Review in Top-Right Box
+  // Render Frame Mockup inside PRATINJAU card
   const renderFrameReview = () => {
     if (customOverlayUrl) {
       return (
@@ -285,11 +304,7 @@ export const ShootScreen: React.FC<ShootScreenProps> = ({
                     shotPhoto
                       ? "bg-black"
                       : isCurrentTarget
-                      ? isParty
-                        ? "bg-purple-400/30 border-2 border-purple-500 animate-pulse z-10"
-                        : "bg-emerald-400/30 border-2 border-emerald-400 animate-pulse z-10"
-                      : isParty
-                      ? "bg-purple-50 border border-purple-200"
+                      ? "bg-emerald-400/30 border-2 border-emerald-400 animate-pulse z-10"
                       : "bg-stone-800/80 border border-stone-700"
                   }`}
                   style={{
@@ -307,15 +322,12 @@ export const ShootScreen: React.FC<ShootScreenProps> = ({
                         className="w-full h-full object-cover"
                       />
                       <div className="absolute bottom-0.5 right-0.5 bg-black/60 rounded-full p-0.5">
-                        <CheckCircle2
-                          size={9}
-                          className={isParty ? "text-purple-400" : "text-emerald-400"}
-                        />
+                        <CheckCircle2 size={8} className="text-emerald-400" />
                       </div>
                     </div>
                   ) : isCurrentTarget ? (
-                    <div className={`flex flex-col items-center gap-0.5 ${isParty ? "text-purple-600" : "text-emerald-300"}`}>
-                      <Camera size={11} className={`animate-bounce ${isParty ? "text-purple-600" : "text-emerald-400"}`} />
+                    <div className="flex flex-col items-center gap-0.5 text-emerald-300">
+                      <Camera size={10} className="animate-bounce text-emerald-400" />
                     </div>
                   ) : (
                     <span className="text-[7px] font-mono font-bold text-stone-400">
@@ -346,27 +358,27 @@ export const ShootScreen: React.FC<ShootScreenProps> = ({
     // Built-in preset frame mockup
     return (
       <div
-        className="w-full h-full relative flex flex-col items-center justify-between p-1.5 select-none"
+        className="w-full h-full relative flex flex-col items-center justify-between p-1 select-none"
         style={{
           background: preset.bgColor,
           borderColor: preset.borderColor,
         }}
       >
         <div
-          className="absolute inset-1 border rounded-lg pointer-events-none opacity-25"
+          className="absolute inset-0.5 border rounded pointer-events-none opacity-25"
           style={{ borderColor: preset.borderColor }}
         />
 
         {/* Header */}
         <div className="text-center z-10 pt-0.5">
           <div
-            className="text-[6px] tracking-[0.2em] font-cinzel uppercase"
+            className="text-[5px] tracking-[0.2em] font-cinzel uppercase"
             style={{ color: preset.secondaryTextColor }}
           >
             {isParty ? (partyConfig?.title || "RAICAB BANJAR V") : "THE WEDDING OF"}
           </div>
           <div
-            className="font-script text-xs leading-tight mt-0.5"
+            className="font-script text-[10px] leading-tight"
             style={{ color: preset.textColor }}
           >
             {isParty ? (partyConfig?.subtitle || "KWARTIR CABANG BANJARNEGARA") : `${weddingConfig.brideName} & ${weddingConfig.groomName}`}
@@ -375,7 +387,7 @@ export const ShootScreen: React.FC<ShootScreenProps> = ({
 
         {/* Photo Boxes */}
         <div
-          className="w-full px-0.5 flex-1 min-h-0 z-10 my-0.5 grid gap-1 items-center justify-center"
+          className="w-full px-0.5 flex-1 min-h-0 z-10 my-0.5 grid gap-0.5 items-center justify-center"
           style={{
             gridTemplateColumns: `repeat(${layout.cols}, minmax(0, 1fr))`,
             gridTemplateRows: `repeat(${layout.rows}, minmax(0, 1fr))`,
@@ -393,7 +405,7 @@ export const ShootScreen: React.FC<ShootScreenProps> = ({
                   shotPhoto
                     ? "border-emerald-400/60 shadow-sm"
                     : isCurrentTarget
-                    ? "border-emerald-400 border-2 bg-emerald-400/15 shadow-[0_0_15px_rgba(16,185,129,0.4)] animate-pulse"
+                    ? "border-emerald-400 border-2 bg-emerald-400/15 shadow animate-pulse"
                     : "border-white/15 bg-white/5 opacity-70"
                 }`}
                 style={{
@@ -408,19 +420,17 @@ export const ShootScreen: React.FC<ShootScreenProps> = ({
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute bottom-0.5 right-0.5 bg-black/60 rounded-full p-0.5">
-                      <CheckCircle2 size={9} className={isParty ? "text-purple-400" : "text-emerald-400"} />
+                      <CheckCircle2 size={8} className="text-emerald-400" />
                     </div>
                   </div>
                 ) : isCurrentTarget ? (
-                  <div className="flex flex-col items-center gap-0.5 text-emerald-300">
-                    <Camera size={11} className="animate-bounce" />
-                  </div>
+                  <Camera size={10} className="animate-bounce text-emerald-300" />
                 ) : (
                   <span
                     className="text-[6px] font-mono opacity-50"
                     style={{ color: preset.secondaryTextColor }}
                   >
-                    Foto {shotIdx + 1}
+                    #{shotIdx + 1}
                   </span>
                 )}
               </div>
@@ -430,7 +440,7 @@ export const ShootScreen: React.FC<ShootScreenProps> = ({
 
         {/* Footer */}
         <div
-          className="text-[6px] font-sans tracking-wider z-10 pb-0.5"
+          className="text-[5px] font-sans tracking-wider z-10 pb-0.5"
           style={{ color: preset.secondaryTextColor }}
         >
           {isParty ? (partyConfig?.eventDate || "16 - 18 Oktober 2026") : weddingConfig.weddingDate}
@@ -440,254 +450,203 @@ export const ShootScreen: React.FC<ShootScreenProps> = ({
   };
 
   return (
-    <div className="flex-1 flex flex-col max-w-[1750px] mx-auto w-full px-2 sm:px-6 py-1 relative h-full overflow-hidden min-h-0 select-none">
+    <div className="fixed inset-0 z-50 bg-black flex flex-col justify-between overflow-hidden select-none">
       {/* Shutter Flash Overlay */}
       {isFlashing && <div className="camera-flash" />}
 
+      {/* ================= 1. TRUE FULLSCREEN EDGE-TO-EDGE CAMERA ================= */}
+      <div className="absolute inset-0 w-full h-full overflow-hidden flex items-center justify-center bg-black">
+        {cameraError ? (
+          <div className="text-center p-6 max-w-md z-30">
+            <Camera size={48} className="text-rose-400 mx-auto mb-3 opacity-60" />
+            <h3 className="font-serif text-lg text-rose-200 mb-1">Kamera Bermasalah</h3>
+            <p className="text-xs text-stone-400 mb-4">{cameraError}</p>
+            <button
+              onClick={() => window.location.reload()}
+              className="bg-white/10 hover:bg-white/20 border border-white/20 text-white px-4 py-2 rounded-full text-xs inline-flex items-center gap-2 cursor-pointer"
+            >
+              <RefreshCw size={14} /> Muat Ulang Halaman
+            </button>
+          </div>
+        ) : (
+          <video
+            ref={videoRef}
+            autoPlay
+            playsInline
+            muted
+            className="w-full h-full object-cover transition-transform duration-300"
+            style={{
+              filter: filterCss,
+              transform: `${mirror ? "scaleX(-1)" : ""} ${cameraRotation ? `rotate(${cameraRotation}deg)` : ""}`.trim() || undefined,
+              ...(cameraRotation === 90 || cameraRotation === 270
+                ? {
+                    position: "absolute",
+                    width: "180%",
+                    height: "180%",
+                    objectFit: "cover",
+                  }
+                : {}),
+            }}
+          />
+        )}
+      </div>
+
+      {/* Top & Bottom Vignette Gradients for clear text legibility */}
+      <div className="absolute top-0 inset-x-0 h-32 bg-gradient-to-b from-black/70 via-black/30 to-transparent pointer-events-none z-10" />
+      <div className="absolute bottom-0 inset-x-0 h-36 bg-gradient-to-t from-black/75 via-black/35 to-transparent pointer-events-none z-10" />
+
       {/* Main Countdown Big Overlay */}
       {countdown !== null && (
-        <div className="absolute inset-0 bg-black/50 backdrop-blur-[2px] flex flex-col items-center justify-center z-40 pointer-events-none">
+        <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px] flex flex-col items-center justify-center z-40 pointer-events-none">
           <div
-            className={`w-28 h-28 sm:w-36 sm:h-36 rounded-full border-4 ${
-              isParty
-                ? "border-purple-400 bg-white shadow-[0_0_50px_rgba(98,37,153,0.6)]"
-                : "border-emerald-400 bg-stone-900/95 shadow-[0_0_50px_rgba(16,185,129,0.7)]"
-            } flex items-center justify-center animate-[ping_1s_cubic-bezier(0,0,0.2,1)_infinite]`}
+            className="w-32 h-32 sm:w-40 sm:h-40 rounded-full border-4 border-emerald-400 bg-black/80 shadow-[0_0_60px_rgba(16,185,129,0.8)] flex items-center justify-center animate-[ping_1s_cubic-bezier(0,0,0.2,1)_infinite]"
           >
-            <span
-              className={
-                isParty
-                  ? "font-extrabold text-5xl sm:text-6xl text-purple-900"
-                  : "font-serif text-5xl sm:text-6xl font-bold text-emerald-300"
-              }
-            >
+            <span className="font-mono text-6xl sm:text-7xl font-extrabold text-emerald-300">
               {countdown}
             </span>
           </div>
-          <span
-            className={`mt-3 ${
-              isParty
-                ? "font-bold text-2xl sm:text-3xl text-white drop-shadow-md"
-                : "font-script text-2xl sm:text-3xl text-emerald-200 drop-shadow"
-            }`}
-          >
-            {isParty ? "Siap-siap... Senyum!" : "Bersiaplah... Senyum!"}
+          <span className="mt-4 font-mono font-bold text-2xl sm:text-3xl text-white drop-shadow tracking-wider uppercase">
+            Senyum!
           </span>
         </div>
       )}
 
-      {/* In-between shot message */}
-      {isShooting && countdown === null && (
-        <div
-          className={`absolute top-14 left-1/2 -translate-x-1/2 px-5 py-2 rounded-full ${
-            isParty
-              ? "bg-white/95 border border-purple-300 text-purple-900 shadow-md"
-              : "bg-emerald-950/90 border border-emerald-400/50 text-emerald-200"
-          } text-xs font-semibold tracking-wider flex items-center gap-2 shadow-xl z-40 animate-pulse`}
-        >
-          <Sparkles size={15} className={`${isParty ? "text-purple-600" : "text-emerald-400"} animate-spin`} />
-          <span>Foto {currentShotIndex} Tersimpan! Bersiap foto selanjutnya...</span>
-        </div>
-      )}
-
-      {/* Top Bar: Title, Shot Counter, Camera Rotate & Mirror */}
-      <div className="flex items-center justify-between mb-1 px-1 shrink-0 z-20">
-        {/* Left: Back & Title */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          {!isShooting && (
-            <button
-              onClick={() => {
-                soundFx.playChime();
-                onBack();
-              }}
-              className={`${
-                isParty ? "btn-party-outline" : "btn-emerald-outline"
-              } px-3.5 py-1 rounded-full text-xs cursor-pointer hover:scale-105 transition-transform flex items-center gap-1.5 font-medium`}
-            >
-              <ArrowLeft size={13} />
-              <span>Kembali</span>
-            </button>
-          )}
-          <span
-            className={
-              isParty
-                ? "font-bold text-xs sm:text-sm tracking-wider text-purple-900 uppercase"
-                : "font-serif text-xs sm:text-sm tracking-wider text-emerald-900 uppercase font-bold"
-            }
-          >
-            {layout.name}
-          </span>
-          <span className={`text-xs ${isParty ? "text-purple-700 font-medium" : "text-emerald-700 font-semibold"}`}>
-            • {isShooting ? `Foto ${currentShotIndex} dari ${layout.totalPhotos}` : `${layout.totalPhotos} Jepretan`}
-          </span>
-        </div>
-
-        {/* Right: Camera Rotation and Mirror Only */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
-          {/* Camera Rotation */}
-          {onChangeCameraRotation && (
-            <button
-              onClick={() => {
-                soundFx.playChime();
-                const next = (
-                  cameraRotation === 0 ? 90 : cameraRotation === 90 ? 180 : cameraRotation === 180 ? 270 : 0
-                ) as 0 | 90 | 180 | 270;
-                onChangeCameraRotation(next);
-              }}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs border transition-all cursor-pointer ${
-                cameraRotation !== 0
-                  ? isParty
-                    ? "bg-purple-100 border-purple-400 text-purple-900 font-bold shadow-sm"
-                    : "bg-emerald-600 border-emerald-400 text-white font-bold shadow-sm"
-                  : isParty
-                  ? "bg-white/80 border-purple-200 text-purple-700 hover:bg-white"
-                  : "bg-white/80 border-emerald-200 text-emerald-800 hover:bg-white"
-              }`}
-              title="Putar Orientasi Kamera (0° / 90° / 180° / 270°)"
-            >
-              <RotateCw size={13} />
-              <span>Rotasi {cameraRotation}°</span>
-            </button>
-          )}
-
-          {/* Mirror Toggle */}
-          <button
-            onClick={() => {
-              soundFx.playChime();
-              setMirror(!mirror);
-            }}
-            className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs border transition-all cursor-pointer ${
-              mirror
-                ? isParty
-                  ? "bg-purple-100 border-purple-400 text-purple-900 font-bold shadow-sm"
-                  : "bg-emerald-600 border-emerald-400 text-white font-bold shadow-sm"
-                : isParty
-                ? "bg-white/80 border-purple-200 text-purple-700 hover:bg-white"
-                : "bg-white/80 border-emerald-200 text-emerald-800 hover:bg-white"
-            }`}
-            title="Cermin / Flip Kamera"
-          >
-            <FlipHorizontal size={14} />
-            <span>Mirror {mirror ? "ON" : "OFF"}</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Main Stage: CAMERA IS ALWAYS FULL, FRAME REVIEW IS IN TOP-RIGHT RED BOX */}
-      <div className="flex-1 relative flex items-center justify-center min-h-0 w-full overflow-hidden pb-16 sm:pb-20">
-        {/* ================= 1. FULL CAMERA VIEWPORT ================= */}
-        <div
-          className={`relative h-full w-auto max-h-[72vh] sm:max-h-[76vh] lg:max-h-[78vh] xl:max-h-[80vh] max-w-full rounded-2xl overflow-hidden border-2 ${
-            isParty
-              ? "border-purple-300/80 bg-black shadow-[0_15px_40px_rgba(98,37,153,0.18)]"
-              : "border-emerald-400/50 bg-stone-950 shadow-[0_25px_60px_rgba(0,0,0,0.85)]"
-          } flex items-center justify-center z-10`}
-          style={{
-            aspectRatio: `${targetPhotoRatio}`,
-          }}
-        >
-          {cameraError ? (
-            <div className="text-center p-4 max-w-md">
-              <Camera size={36} className="text-rose-400 mx-auto mb-2 opacity-60" />
-              <h3 className="font-serif text-sm text-rose-200 mb-1">Kamera Bermasalah</h3>
-              <p className="text-[10px] text-stone-400 mb-3">{cameraError}</p>
-              <button
-                onClick={() => window.location.reload()}
-                className={`${isParty ? "btn-party-outline" : "btn-gold-outline"} px-3 py-1.5 rounded-full text-xs inline-flex items-center gap-1.5`}
-              >
-                <RefreshCw size={12} /> Muat Ulang
-              </button>
+      {/* ================= 2. TOP OVERLAY ROW ================= */}
+      <div className="relative z-20 flex items-start justify-between p-3 sm:p-5 w-full pointer-events-auto">
+        {/* Top-Left: LIVE Badge, Fullscreen Toggle, and Shot Status */}
+        <div className="flex flex-col items-start gap-2">
+          <div className="flex items-center gap-2">
+            {/* ● LIVE */}
+            <div className="bg-black/65 backdrop-blur-md border border-white/20 text-white px-2.5 py-1 rounded-md text-[10px] sm:text-xs font-mono font-extrabold flex items-center gap-1.5 shadow">
+              <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+              <span>LIVE</span>
             </div>
-          ) : (
-            <>
-              {/* HTML5 Video: Full screen camera stream */}
-              <video
-                ref={videoRef}
-                autoPlay
-                playsInline
-                muted
-                className="w-full h-full object-cover transition-transform duration-300"
-                style={{
-                  filter: filterCss,
-                  transform: `${mirror ? "scaleX(-1)" : ""} ${cameraRotation ? `rotate(${cameraRotation}deg)` : ""}`.trim() || undefined,
-                  ...(cameraRotation === 90 || cameraRotation === 270
-                    ? {
-                        position: "absolute",
-                        width: "180%",
-                        height: "180%",
-                        objectFit: "cover",
-                      }
-                    : {}),
-                }}
-              />
 
-              {/* Corner Framing Brackets */}
-              <div
-                className={`absolute top-2.5 left-2.5 w-4 h-4 border-t-2 border-l-2 ${
-                  isParty ? "border-purple-400" : "border-amber-400/80"
-                } pointer-events-none z-10`}
-              />
-              <div
-                className={`absolute top-2.5 right-2.5 w-4 h-4 border-t-2 border-r-2 ${
-                  isParty ? "border-purple-400" : "border-amber-400/80"
-                } pointer-events-none z-10`}
-              />
-              <div
-                className={`absolute bottom-2.5 left-2.5 w-4 h-4 border-b-2 border-l-2 ${
-                  isParty ? "border-purple-400" : "border-amber-400/80"
-                } pointer-events-none z-10`}
-              />
-              <div
-                className={`absolute bottom-2.5 right-2.5 w-4 h-4 border-b-2 border-r-2 ${
-                  isParty ? "border-purple-400" : "border-amber-400/80"
-                } pointer-events-none z-10`}
-              />
-            </>
-          )}
+            {/* KELUAR PENUH / LAYAR PENUH */}
+            <button
+              onClick={toggleFullscreen}
+              className="bg-black/65 backdrop-blur-md border border-white/20 hover:bg-black/85 text-white px-2.5 py-1 rounded-md text-[10px] sm:text-xs font-mono font-bold flex items-center gap-1.5 shadow cursor-pointer transition-all active:scale-95"
+            >
+              {isFullscreen ? <Minimize size={12} /> : <Maximize size={12} />}
+              <span>{isFullscreen ? "KELUAR PENUH" : "LAYAR PENUH"}</span>
+            </button>
+          </div>
+
+          {/* 0/X foto • Tekan Jepret! */}
+          <div className="bg-black/65 backdrop-blur-md border border-white/20 text-white px-3 py-1.5 rounded-md text-[11px] sm:text-xs font-mono font-semibold shadow">
+            {capturedPhotos.length}/{layout.totalPhotos} foto • {isShooting ? `Mengambil Foto #${currentShotIndex}...` : "Tekan Jepret!"}
+          </div>
         </div>
 
-        {/* ================= 2. FRAME REVIEW (Top-Right Red Box Position) ================= */}
-        <div
-          className={`absolute top-1 right-1 sm:top-2 sm:right-3 md:right-4 z-30 w-[112px] sm:w-[125px] md:w-[135px] rounded-xl overflow-hidden border-2 ${
-            isParty
-              ? "border-purple-400 shadow-xl"
-              : "border-emerald-400 shadow-[0_10px_35px_rgba(0,0,0,0.6)]"
-          } bg-stone-950 select-none pointer-events-none`}
-          style={{
-            aspectRatio: `${effectiveFrameRatio}`,
-          }}
-        >
-          {renderFrameReview()}
+        {/* Top-Right: PRATINJAU CARD (Matching Reference Image) */}
+        <div className="flex flex-col items-end gap-1.5">
+          <div className="bg-black/80 backdrop-blur-md border-2 border-white/20 rounded-xl shadow-2xl p-2 w-[115px] sm:w-[135px] md:w-[145px] flex flex-col items-center">
+            {/* Header: PRATINJAU */}
+            <div className="text-[10px] font-mono font-extrabold text-white tracking-widest uppercase mb-1.5 text-center">
+              PRATINJAU
+            </div>
+
+            {/* Frame Strip Mockup */}
+            <div
+              className="w-full rounded-md overflow-hidden border border-white/20 bg-stone-900 shadow relative flex items-center justify-center"
+              style={{
+                aspectRatio: `${effectiveFrameRatio}`,
+              }}
+            >
+              {renderFrameReview()}
+            </div>
+
+            {/* Dot Progress Indicators */}
+            <div className="flex items-center gap-1.5 mt-2">
+              {Array.from({ length: layout.totalPhotos }).map((_, i) => (
+                <span
+                  key={i}
+                  className={`w-1.5 h-1.5 rounded-full transition-all ${
+                    i < capturedPhotos.length
+                      ? "bg-emerald-400 scale-125"
+                      : i === currentShotIndex - 1 && isShooting
+                      ? "bg-amber-400 animate-ping"
+                      : "bg-white/30"
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Camera Rotation & Mirror Quick Buttons */}
+          <div className="flex items-center gap-1.5">
+            {onChangeCameraRotation && (
+              <button
+                onClick={() => {
+                  soundFx.playChime();
+                  const next = (
+                    cameraRotation === 0 ? 90 : cameraRotation === 90 ? 180 : cameraRotation === 180 ? 270 : 0
+                  ) as 0 | 90 | 180 | 270;
+                  onChangeCameraRotation(next);
+                }}
+                className="bg-black/65 backdrop-blur-md border border-white/20 hover:bg-black/85 text-white px-2 py-0.5 rounded text-[10px] flex items-center gap-1 shadow cursor-pointer font-mono"
+                title="Putar Kamera"
+              >
+                <RotateCw size={10} />
+                <span>{cameraRotation}°</span>
+              </button>
+            )}
+            <button
+              onClick={() => {
+                soundFx.playChime();
+                setMirror(!mirror);
+              }}
+              className="bg-black/65 backdrop-blur-md border border-white/20 hover:bg-black/85 text-white px-2 py-0.5 rounded text-[10px] flex items-center gap-1 shadow cursor-pointer font-mono"
+              title="Cermin / Flip Kamera"
+            >
+              <FlipHorizontal size={11} />
+              <span>{mirror ? "MIRROR" : "NORMAL"}</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Floating Prominent Action Button at Bottom Center */}
-      <div className="absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-30 pointer-events-auto">
+      {/* ================= 3. BOTTOM OVERLAY ROW ================= */}
+      <div className="relative z-20 flex items-center justify-between p-3 sm:p-6 w-full pointer-events-auto">
+        {/* Bottom-Left: ◀ KEMBALI Button */}
         <button
           onClick={() => {
             soundFx.playChime();
-            startShootSequence();
+            onBack();
           }}
-          disabled={isShooting || !!cameraError}
-          className={`px-8 py-3.5 sm:px-12 sm:py-4 rounded-full flex items-center justify-center gap-2.5 text-xs sm:text-sm font-bold tracking-wider cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 hover:scale-105 active:scale-95 shadow-[0_10px_35px_rgba(4,120,87,0.45)] border ${
-            isParty
-              ? "btn-party shadow-[0_8px_30px_rgba(98,37,153,0.35)]"
-              : "bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white border-emerald-400/50"
-          }`}
+          disabled={isShooting}
+          className="bg-sky-200/90 hover:bg-sky-100 text-stone-900 border-2 border-stone-800 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-md font-mono font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg flex items-center gap-1.5 cursor-pointer disabled:opacity-40 transition-transform hover:scale-105 active:scale-95"
         >
-          {isShooting ? (
-            <>
-              <Sparkles size={18} className="animate-spin text-emerald-100" />
-              <span>MENGAMBIL FOTO {currentShotIndex}/{layout.totalPhotos}...</span>
-            </>
-          ) : (
-            <>
-              <Camera size={18} className="text-emerald-100" />
-              <span>AMBIL FOTO SEKARANG</span>
-              <span className="text-[10px] opacity-75 font-mono ml-1 hidden sm:inline">(Space)</span>
-            </>
-          )}
+          <span>◀</span>
+          <span>KEMBALI</span>
         </button>
+
+        {/* Bottom-Center: Big White Circular Shutter Button */}
+        <div className="absolute left-1/2 -translate-x-1/2 bottom-3 sm:bottom-5">
+          <button
+            onClick={() => {
+              soundFx.playChime();
+              startShootSequence();
+            }}
+            disabled={isShooting || !!cameraError}
+            className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white hover:bg-stone-100 active:scale-90 border-4 border-stone-300 shadow-[0_0_30px_rgba(255,255,255,0.7)] flex items-center justify-center cursor-pointer disabled:opacity-40 transition-all duration-150 group"
+            title="Ambil Foto (Space)"
+          >
+            <div className="w-12 h-12 sm:w-15 sm:h-15 rounded-full border-2 border-stone-400 flex items-center justify-center">
+              {isShooting ? (
+                <Sparkles size={24} className="text-stone-800 animate-spin" />
+              ) : (
+                <Camera size={26} className="text-stone-800 group-hover:scale-110 transition-transform" />
+              )}
+            </div>
+          </button>
+        </div>
+
+        {/* Bottom-Right: 0/X FOTO Counter */}
+        <div className="text-right text-white drop-shadow font-mono font-bold text-xs sm:text-sm">
+          <div className="text-sm sm:text-base">{capturedPhotos.length}/{layout.totalPhotos}</div>
+          <div className="text-[9px] sm:text-[10px] tracking-widest text-white/80 uppercase">FOTO</div>
+        </div>
       </div>
     </div>
   );
