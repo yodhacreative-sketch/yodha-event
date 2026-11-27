@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Camera, FlipHorizontal, RefreshCw, RotateCw, Sparkles, CheckCircle2, ArrowLeft, Repeat } from "lucide-react";
+import { Camera, FlipHorizontal, RefreshCw, RotateCw, Sparkles, CheckCircle2, ArrowLeft } from "lucide-react";
 import { LayoutConfig, PartyConfig, PhotoBox, ThemeMode, WeddingConfig, WeddingFramePreset } from "../types";
 import { soundFx } from "../lib/audio";
 import { calculateTargetPhotoRatio, getDefaultBoxesForLayout, getBoxShotIndex } from "../lib/frameLayouts";
@@ -43,16 +43,6 @@ export const ShootScreen: React.FC<ShootScreenProps> = ({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
 
-  // View mode: "frame_main" (Frame is full in center, camera is in top-right PiP)
-  // or "camera_main" (Camera is full in center, frame is in top-right PiP)
-  const [viewMode, setViewMode] = useState<"frame_main" | "camera_main">(() => {
-    try {
-      const saved = localStorage.getItem("photobooth_shoot_view_mode");
-      if (saved === "camera_main" || saved === "frame_main") return saved;
-    } catch (_) {}
-    return "frame_main"; // Default: Frame full in center with small review in top-right
-  });
-
   const [mirror, setMirror] = useState(initialMirror);
   const [capturedPhotos, setCapturedPhotos] = useState<string[]>([]);
   const [currentShotIndex, setCurrentShotIndex] = useState(0);
@@ -61,18 +51,6 @@ export const ShootScreen: React.FC<ShootScreenProps> = ({
   const [isFlashing, setIsFlashing] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [frameNaturalRatio, setFrameNaturalRatio] = useState<number | null>(null);
-
-  // Toggle view between frame full and camera full
-  const toggleViewMode = useCallback(() => {
-    soundFx.playChime();
-    setViewMode((prev) => {
-      const next = prev === "frame_main" ? "camera_main" : "frame_main";
-      try {
-        localStorage.setItem("photobooth_shoot_view_mode", next);
-      } catch (_) {}
-      return next;
-    });
-  }, []);
 
   // Measure custom overlay aspect ratio if present
   useEffect(() => {
@@ -288,8 +266,8 @@ export const ShootScreen: React.FC<ShootScreenProps> = ({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isShooting, cameraError, startShootSequence]);
 
-  // Render Frame Mockup (used both in Main Stage and in PiP Corner)
-  const renderFrameMockupContent = (isPiP: boolean) => {
+  // Render Frame Review in Top-Right Box
+  const renderFrameReview = () => {
     if (customOverlayUrl) {
       return (
         <div className="relative w-full h-full flex items-center justify-center select-none overflow-hidden">
@@ -328,20 +306,19 @@ export const ShootScreen: React.FC<ShootScreenProps> = ({
                         alt={`Shot ${shotIdx + 1}`}
                         className="w-full h-full object-cover"
                       />
-                      <div className="absolute bottom-1 right-1 bg-black/60 rounded-full p-0.5">
+                      <div className="absolute bottom-0.5 right-0.5 bg-black/60 rounded-full p-0.5">
                         <CheckCircle2
-                          size={isPiP ? 9 : 14}
+                          size={9}
                           className={isParty ? "text-purple-400" : "text-emerald-400"}
                         />
                       </div>
                     </div>
                   ) : isCurrentTarget ? (
                     <div className={`flex flex-col items-center gap-0.5 ${isParty ? "text-purple-600" : "text-emerald-300"}`}>
-                      <Camera size={isPiP ? 10 : 20} className={`animate-bounce ${isParty ? "text-purple-600" : "text-emerald-400"}`} />
-                      {!isPiP && <span className="text-[10px] font-bold uppercase tracking-wider">#{shotIdx + 1}</span>}
+                      <Camera size={11} className={`animate-bounce ${isParty ? "text-purple-600" : "text-emerald-400"}`} />
                     </div>
                   ) : (
-                    <span className={`${isPiP ? "text-[7px]" : "text-xs"} font-mono font-bold ${isParty ? "text-purple-400" : "text-stone-400"}`}>
+                    <span className="text-[7px] font-mono font-bold text-stone-400">
                       #{shotIdx + 1}
                     </span>
                   )}
@@ -369,27 +346,27 @@ export const ShootScreen: React.FC<ShootScreenProps> = ({
     // Built-in preset frame mockup
     return (
       <div
-        className="w-full h-full relative flex flex-col items-center justify-between p-2 select-none"
+        className="w-full h-full relative flex flex-col items-center justify-between p-1.5 select-none"
         style={{
           background: preset.bgColor,
           borderColor: preset.borderColor,
         }}
       >
         <div
-          className="absolute inset-1.5 border rounded-lg pointer-events-none opacity-25"
+          className="absolute inset-1 border rounded-lg pointer-events-none opacity-25"
           style={{ borderColor: preset.borderColor }}
         />
 
         {/* Header */}
         <div className="text-center z-10 pt-0.5">
           <div
-            className={`${isPiP ? "text-[6px]" : "text-[9px]"} tracking-[0.2em] font-cinzel uppercase`}
+            className="text-[6px] tracking-[0.2em] font-cinzel uppercase"
             style={{ color: preset.secondaryTextColor }}
           >
             {isParty ? (partyConfig?.title || "RAICAB BANJAR V") : "THE WEDDING OF"}
           </div>
           <div
-            className={`font-script ${isPiP ? "text-xs" : "text-xl"} leading-tight mt-0.5`}
+            className="font-script text-xs leading-tight mt-0.5"
             style={{ color: preset.textColor }}
           >
             {isParty ? (partyConfig?.subtitle || "KWARTIR CABANG BANJARNEGARA") : `${weddingConfig.brideName} & ${weddingConfig.groomName}`}
@@ -398,7 +375,7 @@ export const ShootScreen: React.FC<ShootScreenProps> = ({
 
         {/* Photo Boxes */}
         <div
-          className="w-full px-1 flex-1 min-h-0 z-10 my-1 grid gap-1.5 items-center justify-center"
+          className="w-full px-0.5 flex-1 min-h-0 z-10 my-0.5 grid gap-1 items-center justify-center"
           style={{
             gridTemplateColumns: `repeat(${layout.cols}, minmax(0, 1fr))`,
             gridTemplateRows: `repeat(${layout.rows}, minmax(0, 1fr))`,
@@ -430,22 +407,17 @@ export const ShootScreen: React.FC<ShootScreenProps> = ({
                       alt={`Shot ${shotIdx + 1}`}
                       className="w-full h-full object-cover"
                     />
-                    <div className="absolute bottom-1 right-1 bg-black/60 rounded-full p-0.5">
-                      <CheckCircle2 size={isPiP ? 9 : 14} className={isParty ? "text-purple-400" : "text-emerald-400"} />
+                    <div className="absolute bottom-0.5 right-0.5 bg-black/60 rounded-full p-0.5">
+                      <CheckCircle2 size={9} className={isParty ? "text-purple-400" : "text-emerald-400"} />
                     </div>
                   </div>
                 ) : isCurrentTarget ? (
                   <div className="flex flex-col items-center gap-0.5 text-emerald-300">
-                    <Camera size={isPiP ? 10 : 20} className="animate-bounce" />
-                    {!isPiP && (
-                      <span className="text-[9px] font-cinzel uppercase tracking-wider">
-                        Jepret #{shotIdx + 1}
-                      </span>
-                    )}
+                    <Camera size={11} className="animate-bounce" />
                   </div>
                 ) : (
                   <span
-                    className={`${isPiP ? "text-[6px]" : "text-[10px]"} font-mono opacity-50`}
+                    className="text-[6px] font-mono opacity-50"
                     style={{ color: preset.secondaryTextColor }}
                   >
                     Foto {shotIdx + 1}
@@ -458,7 +430,7 @@ export const ShootScreen: React.FC<ShootScreenProps> = ({
 
         {/* Footer */}
         <div
-          className={`${isPiP ? "text-[6px]" : "text-[9px]"} font-sans tracking-wider z-10 pb-0.5`}
+          className="text-[6px] font-sans tracking-wider z-10 pb-0.5"
           style={{ color: preset.secondaryTextColor }}
         >
           {isParty ? (partyConfig?.eventDate || "16 - 18 Oktober 2026") : weddingConfig.weddingDate}
@@ -472,7 +444,7 @@ export const ShootScreen: React.FC<ShootScreenProps> = ({
       {/* Shutter Flash Overlay */}
       {isFlashing && <div className="camera-flash" />}
 
-      {/* Main Countdown Big Overlay (Visible in Center Stage during countdown) */}
+      {/* Main Countdown Big Overlay */}
       {countdown !== null && (
         <div className="absolute inset-0 bg-black/50 backdrop-blur-[2px] flex flex-col items-center justify-center z-40 pointer-events-none">
           <div
@@ -518,7 +490,7 @@ export const ShootScreen: React.FC<ShootScreenProps> = ({
         </div>
       )}
 
-      {/* Top Bar: Title, Shot Counter, and View & Camera Controls */}
+      {/* Top Bar: Title, Shot Counter, Camera Rotate & Mirror */}
       <div className="flex items-center justify-between mb-1 px-1 shrink-0 z-20">
         {/* Left: Back & Title */}
         <div className="flex items-center gap-2 sm:gap-3">
@@ -550,25 +522,8 @@ export const ShootScreen: React.FC<ShootScreenProps> = ({
           </span>
         </div>
 
-        {/* Right: View Toggle, Camera Rotate, Mirror */}
+        {/* Right: Camera Rotation and Mirror Only */}
         <div className="flex items-center gap-1.5 sm:gap-2">
-          {/* View Toggle Button */}
-          <button
-            onClick={toggleViewMode}
-            className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs border transition-all cursor-pointer ${
-              isParty
-                ? "bg-purple-100 border-purple-300 text-purple-900 hover:bg-purple-200"
-                : "bg-emerald-100/80 border-emerald-400 text-emerald-900 hover:bg-emerald-200/90 font-semibold"
-            }`}
-            title="Beralih antara Bingkai Penuh & Kamera Penuh"
-          >
-            <Repeat size={13} />
-            <span className="hidden sm:inline">
-              {viewMode === "frame_main" ? "Tukar: Kamera Penuh" : "Tukar: Frame Penuh"}
-            </span>
-            <span className="sm:hidden">Tukar</span>
-          </button>
-
           {/* Camera Rotation */}
           {onChangeCameraRotation && (
             <button
@@ -618,32 +573,18 @@ export const ShootScreen: React.FC<ShootScreenProps> = ({
         </div>
       </div>
 
-      {/* Main Full Viewport Area */}
+      {/* Main Stage: CAMERA IS ALWAYS FULL, FRAME REVIEW IS IN TOP-RIGHT RED BOX */}
       <div className="flex-1 relative flex items-center justify-center min-h-0 w-full overflow-hidden pb-16 sm:pb-20">
-        {/* ================= 1. CAMERA CONTAINER (Single Persistent DOM Node) ================= */}
+        {/* ================= 1. FULL CAMERA VIEWPORT ================= */}
         <div
-          className={
-            viewMode === "camera_main"
-              ? `relative h-full w-auto max-h-[72vh] sm:max-h-[76vh] lg:max-h-[78vh] xl:max-h-[80vh] max-w-full rounded-2xl overflow-hidden border-2 ${
-                  isParty
-                    ? "border-purple-300/80 bg-black shadow-[0_15px_40px_rgba(98,37,153,0.18)]"
-                    : "border-emerald-400/50 bg-stone-950 shadow-[0_25px_60px_rgba(0,0,0,0.85)]"
-                } flex items-center justify-center transition-all duration-300 z-10`
-              : `absolute top-1 right-1 sm:top-2 sm:right-3 md:right-4 z-30 w-[112px] sm:w-[125px] md:w-[135px] rounded-xl overflow-hidden border-2 ${
-                  isParty
-                    ? "border-purple-400 shadow-xl hover:border-purple-300"
-                    : "border-emerald-400 shadow-[0_10px_35px_rgba(0,0,0,0.6)] hover:border-emerald-300"
-                } bg-stone-950 cursor-pointer hover:scale-105 transition-all duration-200 group select-none`
-          }
+          className={`relative h-full w-auto max-h-[72vh] sm:max-h-[76vh] lg:max-h-[78vh] xl:max-h-[80vh] max-w-full rounded-2xl overflow-hidden border-2 ${
+            isParty
+              ? "border-purple-300/80 bg-black shadow-[0_15px_40px_rgba(98,37,153,0.18)]"
+              : "border-emerald-400/50 bg-stone-950 shadow-[0_25px_60px_rgba(0,0,0,0.85)]"
+          } flex items-center justify-center z-10`}
           style={{
             aspectRatio: `${targetPhotoRatio}`,
           }}
-          onClick={() => {
-            if (viewMode === "frame_main") {
-              toggleViewMode();
-            }
-          }}
-          title={viewMode === "frame_main" ? "Klik untuk melihat Kamera Penuh" : undefined}
         >
           {cameraError ? (
             <div className="text-center p-4 max-w-md">
@@ -659,7 +600,7 @@ export const ShootScreen: React.FC<ShootScreenProps> = ({
             </div>
           ) : (
             <>
-              {/* HTML5 Video: Never unmounts, keeping webcam stream 100% active */}
+              {/* HTML5 Video: Full screen camera stream */}
               <video
                 ref={videoRef}
                 autoPlay
@@ -682,69 +623,41 @@ export const ShootScreen: React.FC<ShootScreenProps> = ({
 
               {/* Corner Framing Brackets */}
               <div
-                className={`absolute top-2 left-2 w-3.5 h-3.5 border-t-2 border-l-2 ${
-                  isParty ? "border-purple-400" : "border-emerald-400"
+                className={`absolute top-2.5 left-2.5 w-4 h-4 border-t-2 border-l-2 ${
+                  isParty ? "border-purple-400" : "border-amber-400/80"
                 } pointer-events-none z-10`}
               />
               <div
-                className={`absolute top-2 right-2 w-3.5 h-3.5 border-t-2 border-r-2 ${
-                  isParty ? "border-purple-400" : "border-emerald-400"
+                className={`absolute top-2.5 right-2.5 w-4 h-4 border-t-2 border-r-2 ${
+                  isParty ? "border-purple-400" : "border-amber-400/80"
                 } pointer-events-none z-10`}
               />
               <div
-                className={`absolute bottom-2 left-2 w-3.5 h-3.5 border-b-2 border-l-2 ${
-                  isParty ? "border-purple-400" : "border-emerald-400"
+                className={`absolute bottom-2.5 left-2.5 w-4 h-4 border-b-2 border-l-2 ${
+                  isParty ? "border-purple-400" : "border-amber-400/80"
                 } pointer-events-none z-10`}
               />
               <div
-                className={`absolute bottom-2 right-2 w-3.5 h-3.5 border-b-2 border-r-2 ${
-                  isParty ? "border-purple-400" : "border-emerald-400"
+                className={`absolute bottom-2.5 right-2.5 w-4 h-4 border-b-2 border-r-2 ${
+                  isParty ? "border-purple-400" : "border-amber-400/80"
                 } pointer-events-none z-10`}
               />
-
-              {/* PiP Badge when in frame_main mode */}
-              {viewMode === "frame_main" && (
-                <div className="absolute top-1 left-1/2 -translate-x-1/2 bg-black/75 backdrop-blur-xs text-[8px] font-bold text-emerald-300 px-2 py-0.5 rounded-full flex items-center gap-1 opacity-90 group-hover:opacity-100 transition-opacity z-20 pointer-events-none whitespace-nowrap">
-                  <span>⇄ Kamera</span>
-                </div>
-              )}
             </>
           )}
         </div>
 
-        {/* ================= 2. FRAME MOCKUP CONTAINER (Single Persistent DOM Node) ================= */}
+        {/* ================= 2. FRAME REVIEW (Top-Right Red Box Position) ================= */}
         <div
-          className={
-            viewMode === "frame_main"
-              ? `relative h-full w-auto max-h-[72vh] sm:max-h-[76vh] lg:max-h-[78vh] xl:max-h-[80vh] rounded-2xl overflow-hidden border-2 ${
-                  isParty
-                    ? "border-purple-200/80 bg-white shadow-xl"
-                    : "border-emerald-400/40 bg-stone-950 shadow-[0_25px_60px_rgba(0,0,0,0.85)]"
-                } flex items-center justify-center transition-all duration-300 z-10 select-none`
-              : `absolute top-1 right-1 sm:top-2 sm:right-3 md:right-4 z-30 w-[112px] sm:w-[125px] md:w-[135px] rounded-xl overflow-hidden border-2 ${
-                  isParty
-                    ? "border-purple-400 shadow-xl hover:border-purple-300"
-                    : "border-emerald-400 shadow-[0_10px_35px_rgba(0,0,0,0.6)] hover:border-emerald-300"
-                } bg-stone-950 cursor-pointer hover:scale-105 transition-all duration-200 group select-none`
-          }
+          className={`absolute top-1 right-1 sm:top-2 sm:right-3 md:right-4 z-30 w-[112px] sm:w-[125px] md:w-[135px] rounded-xl overflow-hidden border-2 ${
+            isParty
+              ? "border-purple-400 shadow-xl"
+              : "border-emerald-400 shadow-[0_10px_35px_rgba(0,0,0,0.6)]"
+          } bg-stone-950 select-none pointer-events-none`}
           style={{
             aspectRatio: `${effectiveFrameRatio}`,
           }}
-          onClick={() => {
-            if (viewMode === "camera_main") {
-              toggleViewMode();
-            }
-          }}
-          title={viewMode === "camera_main" ? "Klik untuk melihat Frame Penuh" : undefined}
         >
-          {renderFrameMockupContent(viewMode === "camera_main")}
-
-          {/* PiP Badge when in camera_main mode */}
-          {viewMode === "camera_main" && (
-            <div className="absolute top-1 left-1/2 -translate-x-1/2 bg-black/75 backdrop-blur-xs text-[8px] font-bold text-emerald-300 px-2 py-0.5 rounded-full flex items-center gap-1 opacity-90 group-hover:opacity-100 transition-opacity z-20 pointer-events-none whitespace-nowrap">
-              <span>⇄ Frame</span>
-            </div>
-          )}
+          {renderFrameReview()}
         </div>
       </div>
 
