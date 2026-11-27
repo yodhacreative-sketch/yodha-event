@@ -586,21 +586,21 @@ export const ShootScreen: React.FC<ShootScreenProps> = ({
         </button>
 
         {/* Bottom-Center: Big White Circular Shutter Button */}
-        <div className="absolute left-1/2 -translate-x-1/2 bottom-3 sm:bottom-5">
+        <div className="absolute left-1/2 -translate-x-1/2 bottom-6 sm:bottom-8 md:bottom-10">
           <button
             onClick={() => {
               soundFx.playChime();
               startShootSequence();
             }}
             disabled={isShooting || !!cameraError}
-            className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white hover:bg-stone-100 active:scale-90 border-4 border-stone-300 shadow-[0_0_30px_rgba(255,255,255,0.7)] flex items-center justify-center cursor-pointer disabled:opacity-40 transition-all duration-150 group"
+            className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white hover:bg-stone-100 active:scale-90 border-4 sm:border-[5px] border-stone-200 shadow-[0_0_35px_rgba(255,255,255,0.85)] flex items-center justify-center cursor-pointer disabled:opacity-40 transition-all duration-150 group"
             title="Ambil Foto (Space)"
           >
-            <div className="w-12 h-12 sm:w-15 sm:h-15 rounded-full border-2 border-stone-400 flex items-center justify-center">
+            <div className="w-15 h-15 sm:w-18 sm:h-18 rounded-full border-2 border-stone-400 flex items-center justify-center">
               {isShooting ? (
-                <Sparkles size={24} className="text-stone-800 animate-spin" />
+                <Sparkles size={30} className="text-stone-800 animate-spin" />
               ) : (
-                <Camera size={26} className="text-stone-800 group-hover:scale-110 transition-transform" />
+                <Camera size={32} className="text-stone-800 group-hover:scale-110 transition-transform" />
               )}
             </div>
           </button>
