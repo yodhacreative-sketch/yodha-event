@@ -440,19 +440,19 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   }
 
   // ----------------------------------------------------
-  // TEMA WEDDING (ELEGAN & EMAS)
+  // TEMA WEDDING (EMERALD GREEN & WHITE: YUNITA & DAFI)
   // ----------------------------------------------------
   return (
     <div className="flex-1 flex flex-col items-center justify-center px-4 py-8 relative text-center">
-      {/* Background Decorative Rings */}
-      <div className="absolute w-[500px] h-[500px] rounded-full border border-amber-400/10 pointer-events-none animate-[pulse_6s_ease-in-out_infinite]" />
-      <div className="absolute w-[680px] h-[680px] rounded-full border border-amber-400/5 pointer-events-none" />
+      {/* Background Decorative Rings in Soft Emerald */}
+      <div className="absolute w-[500px] h-[500px] rounded-full border border-emerald-500/15 pointer-events-none animate-[pulse_6s_ease-in-out_infinite]" />
+      <div className="absolute w-[680px] h-[680px] rounded-full border border-emerald-600/10 pointer-events-none" />
 
       {/* Wedding Monogram Seal */}
-      <div className="relative mb-6">
-        <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-2 border-amber-400/40 p-1 flex items-center justify-center bg-gradient-to-b from-amber-950/40 to-stone-900/60 shadow-[0_0_35px_rgba(212,175,55,0.25)]">
-          <div className="w-full h-full rounded-full border border-amber-400/30 flex items-center justify-center">
-            <span className="font-script text-3xl sm:text-4xl text-amber-300">
+      <div className="relative mb-5">
+        <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-2 border-emerald-300/80 p-1 flex items-center justify-center bg-gradient-to-tr from-[#064E3B] via-[#047857] to-[#10B981] shadow-[0_10px_35px_rgba(4,120,87,0.3)]">
+          <div className="w-full h-full rounded-full border border-white/40 flex items-center justify-center bg-black/10 backdrop-blur-xs">
+            <span className="font-script text-3xl sm:text-4xl text-white font-bold drop-shadow-md">
               {weddingConfig.brideName.charAt(0)}&{weddingConfig.groomName.charAt(0)}
             </span>
           </div>
@@ -461,29 +461,35 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
       {/* Subtitle Pill */}
       <div className="flex items-center gap-3 mb-2">
-        <div className="w-12 h-[1px] bg-gradient-to-r from-transparent to-amber-400/60" />
-        <span className="px-5 py-1.5 rounded-full bg-amber-950/30 border border-amber-400/30 text-amber-300/80 font-cinzel text-xs tracking-[0.2em] uppercase">
+        <div className="w-12 h-[1px] bg-gradient-to-r from-transparent to-emerald-600/60" />
+        <span className="px-5 py-1.5 rounded-full bg-white/95 border border-emerald-600/30 text-emerald-800 font-cinzel text-xs tracking-[0.25em] uppercase shadow-xs">
           The Wedding Celebration
         </span>
-        <div className="w-12 h-[1px] bg-gradient-to-l from-transparent to-amber-400/60" />
+        <div className="w-12 h-[1px] bg-gradient-to-l from-transparent to-emerald-600/60" />
       </div>
 
       {/* Bride & Groom Name */}
-      <h1 className="font-script text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-amber-100 py-3 px-6 my-1 drop-shadow leading-tight overflow-visible">
+      <h1 className="font-script text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-emerald-950 py-2 px-6 my-1 drop-shadow-xs leading-tight overflow-visible">
         {weddingConfig.brideName} & {weddingConfig.groomName}
       </h1>
 
-      {/* Date */}
-      <p className="font-cinzel text-sm sm:text-base tracking-[0.25em] text-amber-200/60 uppercase mt-2 mb-10">
-        {weddingConfig.eventDate}
-      </p>
+      {/* Date & Hashtag */}
+      <div className="flex items-center justify-center gap-2 mt-2 mb-8 flex-wrap">
+        <span className="px-4 py-1 rounded-full bg-white border border-emerald-200 text-emerald-800 font-cinzel text-xs sm:text-sm tracking-[0.15em] uppercase shadow-xs">
+          {weddingConfig.weddingDate || (weddingConfig as any).eventDate || "28 November 2026"}
+        </span>
+        <span className="text-emerald-400">•</span>
+        <span className="px-4 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-sans text-xs sm:text-sm font-semibold shadow-xs">
+          {weddingConfig.hashtag || "#YunitaDafiWedding"}
+        </span>
+      </div>
 
       {/* Wedding Button */}
       <button
         onClick={handleStartClick}
-        className="px-10 py-4 sm:px-14 sm:py-5 rounded-full border border-amber-400/50 bg-gradient-to-r from-amber-900/50 via-amber-800/40 to-amber-900/50 hover:from-amber-800/60 hover:to-amber-700/60 text-amber-100 flex items-center justify-center gap-3 text-base sm:text-lg font-cinzel font-semibold tracking-widest uppercase cursor-pointer shadow-[0_0_30px_rgba(212,175,55,0.25)] transition-all hover:scale-105 active:scale-95"
+        className="px-10 py-4 sm:px-14 sm:py-5 rounded-full border border-emerald-300/40 bg-gradient-to-r from-[#064E3B] via-[#047857] to-[#059669] hover:from-[#046A38] hover:to-[#10B981] text-white flex items-center justify-center gap-3 text-base sm:text-lg font-semibold tracking-wider cursor-pointer shadow-[0_10px_35px_rgba(4,120,87,0.35)] transition-all hover:scale-105 active:scale-95"
       >
-        <Heart size={20} className="text-amber-400 animate-pulse" />
+        <Heart size={20} className="text-emerald-200 animate-pulse fill-emerald-200/50" />
         <span>Sentuh Layar untuk Mulai</span>
       </button>
     </div>

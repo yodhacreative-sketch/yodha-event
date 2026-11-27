@@ -278,6 +278,15 @@ export async function syncFromServer(): Promise<ServerSharedConfig | null> {
 
 export function loadFrameSlots(): FrameSlot[] {
   if (cachedMemorySlots && cachedMemorySlots.length > 0) {
+    if (
+      cachedMemorySlots.length !== DEFAULT_FRAME_SLOTS.length ||
+      cachedMemorySlots.some((s) => !DEFAULT_FRAME_SLOTS.some((d) => d.id === s.id))
+    ) {
+      cachedMemorySlots = DEFAULT_FRAME_SLOTS;
+      try {
+        localStorage.setItem(KEYS.SLOTS, JSON.stringify(DEFAULT_FRAME_SLOTS));
+      } catch (_) {}
+    }
     return cachedMemorySlots;
   }
   try {
@@ -285,6 +294,17 @@ export function loadFrameSlots(): FrameSlot[] {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed) && parsed.length > 0) {
+        if (
+          parsed.length !== DEFAULT_FRAME_SLOTS.length ||
+          parsed.some((s: any) => !DEFAULT_FRAME_SLOTS.some((d) => d.id === s.id))
+        ) {
+          cachedMemorySlots = DEFAULT_FRAME_SLOTS;
+          try {
+            localStorage.setItem(KEYS.SLOTS, JSON.stringify(DEFAULT_FRAME_SLOTS));
+          } catch (_) {}
+          saveFramesToIndexedDB(DEFAULT_FRAME_SLOTS, Date.now(), "current_frame_slots").catch(() => {});
+          return DEFAULT_FRAME_SLOTS;
+        }
         cachedMemorySlots = parsed;
         return parsed;
       }
@@ -292,6 +312,7 @@ export function loadFrameSlots(): FrameSlot[] {
   } catch (e) {
     console.warn("Failed to load frame slots:", e);
   }
+  cachedMemorySlots = DEFAULT_FRAME_SLOTS;
   return DEFAULT_FRAME_SLOTS;
 }
 
@@ -303,6 +324,17 @@ export async function initFrameSlots(): Promise<FrameSlot[]> {
   try {
     const idbResult = await loadFramesFromIndexedDB();
     if (idbResult && idbResult.slots && idbResult.slots.length > 0) {
+      if (
+        idbResult.slots.length !== DEFAULT_FRAME_SLOTS.length ||
+        idbResult.slots.some((s: any) => !DEFAULT_FRAME_SLOTS.some((d) => d.id === s.id))
+      ) {
+        cachedMemorySlots = DEFAULT_FRAME_SLOTS;
+        saveFramesToIndexedDB(DEFAULT_FRAME_SLOTS, Date.now(), "current_frame_slots").catch(() => {});
+        try {
+          localStorage.setItem(KEYS.SLOTS, JSON.stringify(DEFAULT_FRAME_SLOTS));
+        } catch (_) {}
+        return DEFAULT_FRAME_SLOTS;
+      }
       if (idbResult.updatedAt) {
         lastLocalFrameUpdate = Math.max(lastLocalFrameUpdate, idbResult.updatedAt);
       }
@@ -315,10 +347,8 @@ export async function initFrameSlots(): Promise<FrameSlot[]> {
 
   // Fallback to localStorage or defaults
   const localSlots = loadFrameSlots();
-  if (localSlots && localSlots.length > 0 && localSlots !== DEFAULT_FRAME_SLOTS) {
-    cachedMemorySlots = localSlots;
-    saveFramesToIndexedDB(localSlots, lastLocalFrameUpdate).catch(() => {});
-  }
+  cachedMemorySlots = localSlots;
+  saveFramesToIndexedDB(localSlots, Date.now(), "current_frame_slots").catch(() => {});
   return localSlots;
 }
 
@@ -467,7 +497,13 @@ export function loadWeddingConfig(): WeddingConfig {
     const raw = localStorage.getItem(KEYS.WEDDING);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (parsed.brideName === "Arkan" || (parsed.footerText && parsed.footerText.includes("Arkan"))) {
+      if (
+        !parsed.brideName ||
+        parsed.brideName === "Isna" ||
+        parsed.brideName === "Arkan" ||
+        (parsed.footerText && (parsed.footerText.includes("Arkan") || parsed.footerText.includes("Isna")))
+      ) {
+        localStorage.setItem(KEYS.WEDDING, JSON.stringify(DEFAULT_WEDDING_CONFIG));
         return DEFAULT_WEDDING_CONFIG;
       }
       return { ...DEFAULT_WEDDING_CONFIG, ...parsed };
@@ -556,7 +592,15 @@ export function saveDriveConfig(config: DriveConfig): void {
 export function loadBoothSettings(): BoothSettings {
   try {
     const raw = localStorage.getItem(KEYS.SETTINGS);
-    if (raw) return { ...DEFAULT_BOOTH_SETTINGS, ...JSON.parse(raw), screenRotation: 0 };
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      // Ensure wedding mode is default for Yunita & Dafi wedding
+      if (!parsed.themeMode || parsed.themeMode === "party") {
+        parsed.themeMode = "wedding";
+        localStorage.setItem(KEYS.SETTINGS, JSON.stringify(parsed));
+      }
+      return { ...DEFAULT_BOOTH_SETTINGS, ...parsed, screenRotation: 0 };
+    }
   } catch (e) {
     console.warn("Failed to load booth settings:", e);
   }

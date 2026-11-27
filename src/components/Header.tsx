@@ -49,7 +49,7 @@ export const Header: React.FC<HeaderProps> = ({
     <header className={`w-full px-3 sm:px-6 py-2 sm:py-3 flex items-center justify-between z-30 select-none shrink-0 gap-2 transition-colors ${
       isParty
         ? "bg-white/85 backdrop-blur-md border-b border-orange-200/60 shadow-sm"
-        : ""
+        : "bg-white/85 backdrop-blur-md border-b border-emerald-100 shadow-sm"
     }`}>
       {/* Left: Branding */}
       <div className="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -103,16 +103,16 @@ export const Header: React.FC<HeaderProps> = ({
           </>
         ) : (
           <>
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-amber-400/50 flex items-center justify-center bg-amber-950/30 shadow-[0_0_12px_rgba(212,175,55,0.2)] shrink-0">
-              <span className="font-script text-lg sm:text-xl text-amber-300">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-emerald-300 flex items-center justify-center bg-gradient-to-tr from-[#064E3B] to-[#047857] shadow-sm shrink-0">
+              <span className="font-script text-lg sm:text-xl text-white font-bold">
                 {weddingConfig.brideName.charAt(0)}&{weddingConfig.groomName.charAt(0)}
               </span>
             </div>
             <div className="flex flex-col min-w-0">
-              <span className="font-cinzel tracking-[0.15em] sm:tracking-[0.2em] text-[9px] sm:text-[11px] text-amber-200/70 uppercase truncate">
+              <span className="font-bold tracking-[0.16em] text-[9px] sm:text-[11px] text-emerald-700 uppercase truncate">
                 Wedding Photobooth
               </span>
-              <span className="font-script text-base sm:text-xl text-amber-100 leading-tight truncate max-w-[140px] sm:max-w-[280px] md:max-w-none">
+              <span className="font-script text-base sm:text-xl text-emerald-950 font-bold leading-tight truncate max-w-[140px] sm:max-w-[280px] md:max-w-none">
                 {weddingConfig.brideName} & {weddingConfig.groomName}
               </span>
             </div>
@@ -131,7 +131,7 @@ export const Header: React.FC<HeaderProps> = ({
           className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all cursor-pointer ${
             isParty
               ? "text-purple-900 hover:text-[#622599] bg-white/90 hover:bg-white border border-purple-200 shadow-sm"
-              : "text-amber-200/70 hover:text-amber-100 hover:bg-white/5 border border-amber-400/20"
+              : "text-emerald-800 hover:text-emerald-950 bg-white/90 hover:bg-white border border-emerald-200 shadow-sm"
           }`}
           title={soundEnabled ? "Mute Suara" : "Aktifkan Suara"}
         >
@@ -151,7 +151,7 @@ export const Header: React.FC<HeaderProps> = ({
           className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all cursor-pointer ${
             isParty
               ? "text-purple-900 hover:text-[#622599] bg-white/90 hover:bg-white border border-purple-200 shadow-sm"
-              : "text-amber-200/70 hover:text-amber-100 hover:bg-white/5 border border-amber-400/20"
+              : "text-emerald-800 hover:text-emerald-950 bg-white/90 hover:bg-white border border-emerald-200 shadow-sm"
           }`}
           title={isFullscreen ? "Keluar Layar Penuh" : "Layar Penuh"}
         >
@@ -171,7 +171,7 @@ export const Header: React.FC<HeaderProps> = ({
           className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all cursor-pointer ${
             isParty
               ? "text-purple-900 hover:text-[#622599] bg-white/90 hover:bg-white border border-purple-200 shadow-sm"
-              : "text-amber-200/70 hover:text-amber-100 hover:bg-white/5 border border-amber-400/20"
+              : "text-emerald-800 hover:text-emerald-950 bg-white/90 hover:bg-white border border-emerald-200 shadow-sm"
           }`}
           title="Pengaturan Admin"
         >

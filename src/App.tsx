@@ -422,7 +422,7 @@ export const App: React.FC = () => {
     <div className={`min-h-[100dvh] h-[100dvh] max-h-[100dvh] w-full max-w-full flex flex-col justify-between relative overflow-hidden transition-colors duration-500 ${
       isParty
         ? "bg-gradient-to-br from-[#FAF8FD] via-[#F4F9FD] to-[#FFF9F2] text-slate-800"
-        : "bg-[#0c0e12] text-amber-200"
+        : "bg-gradient-to-br from-[#F4FAF6] via-[#FFFFFF] to-[#EAF5EE] text-emerald-950"
     }`}>
       {/* Top Header */}
       <Header
@@ -562,17 +562,17 @@ export const App: React.FC = () => {
       <footer className={`w-full py-2 px-3 sm:px-6 flex items-center justify-between text-[10px] sm:text-[11px] select-none z-10 border-t ${
         isParty
           ? "bg-white/85 backdrop-blur-md border-purple-200/70 text-purple-950 font-semibold shadow-sm"
-          : "text-amber-200/40 border-amber-400/5"
+          : "bg-white/85 backdrop-blur-md border-emerald-100 text-emerald-900 font-semibold shadow-sm"
       }`}>
-        <span className={`hidden sm:inline ${isParty ? "font-mono font-bold text-[#0094B4]" : ""}`}>
+        <span className={`hidden sm:inline ${isParty ? "font-mono font-bold text-[#0094B4]" : "font-mono font-bold text-emerald-700"}`}>
           {isParty ? partyConfig.hashtag : weddingConfig.hashtag}
         </span>
         <span className={`italic text-center truncate mx-auto px-2 max-w-[280px] sm:max-w-none ${
-          isParty ? "font-sans font-bold text-[#622599]" : "font-serif text-amber-200/70"
+          isParty ? "font-sans font-bold text-[#622599]" : "font-serif text-emerald-800 font-medium"
         }`}>
           {isParty ? partyConfig.footerText : weddingConfig.footerText}
         </span>
-        <span className={`hidden sm:inline ${isParty ? "text-[#EF5000] font-black" : ""}`}>
+        <span className={`hidden sm:inline ${isParty ? "text-[#EF5000] font-black" : "text-emerald-700 font-bold"}`}>
           {isParty ? (partyConfig.eventName || "RAIMUNA CABANG V BANJARNEGARA") : "Yodha Wedding Photobooth"}
         </span>
       </footer>

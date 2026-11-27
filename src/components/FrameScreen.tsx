@@ -69,10 +69,10 @@ const SelectableFrameCard: React.FC<{
         isSelected
           ? isParty
             ? "ring-4 ring-[#EF5000] shadow-[0_10px_35px_rgba(98,37,153,0.45)] scale-[1.03] z-20"
-            : "ring-4 ring-amber-400 shadow-[0_0_35px_rgba(212,175,55,0.6)] scale-[1.03] z-20"
+            : "ring-4 ring-emerald-600 shadow-[0_10px_35px_rgba(4,120,87,0.4)] scale-[1.03] z-20"
           : isParty
           ? "border-2 border-purple-200/80 hover:border-[#EF5000] hover:scale-[1.01] shadow-md opacity-90 hover:opacity-100 bg-white"
-          : "border-2 border-amber-400/30 hover:border-amber-400/70 hover:scale-[1.01] shadow-xl opacity-85 hover:opacity-100"
+          : "border-2 border-emerald-200/80 hover:border-emerald-500 hover:scale-[1.01] shadow-md opacity-90 hover:opacity-100 bg-white"
       }`}
       style={{
         aspectRatio: `${aspectRatio}`,
@@ -211,8 +211,8 @@ export const FrameScreen: React.FC<FrameScreenProps> = ({
     <div className="flex-1 flex flex-col max-w-full mx-auto w-full px-2 sm:px-4 md:px-6 py-1 sm:py-2 justify-between min-h-0 h-full overflow-hidden">
       {/* Title */}
       <div className="text-center mb-1 sm:mb-2 shrink-0">
-        <h2 className={`text-2xl sm:text-3xl mt-0 ${isParty ? "font-sans font-black bg-gradient-to-r from-[#FF7A00] via-[#F9B708] to-[#00A3E0] bg-clip-text text-transparent drop-shadow-sm" : "font-serif text-gold-gradient font-normal"}`}>
-          {isParty ? `Pilih Bingkai ${partyConfig?.title || "RAICAB BANJAR V"}` : "Pilih Desain Bingkai"}
+        <h2 className={`text-2xl sm:text-3xl mt-0 ${isParty ? "font-sans font-black bg-gradient-to-r from-[#FF7A00] via-[#F9B708] to-[#00A3E0] bg-clip-text text-transparent drop-shadow-sm" : "font-serif text-emerald-950 font-bold"}`}>
+          {isParty ? `Pilih Bingkai ${partyConfig?.title || "RAICAB BANJAR V"}` : "Pilih Desain Bingkai Wedding"}
         </h2>
       </div>
 
@@ -235,13 +235,13 @@ export const FrameScreen: React.FC<FrameScreenProps> = ({
       </div>
 
       {/* Navigation Buttons */}
-      <div className={`flex items-center justify-between mt-2 sm:mt-3 pt-2.5 border-t shrink-0 ${isParty ? "border-purple-200/60" : "border-amber-400/15"}`}>
+      <div className={`flex items-center justify-between mt-2 sm:mt-3 pt-2.5 border-t shrink-0 ${isParty ? "border-purple-200/60" : "border-emerald-200/60"}`}>
         <button
           onClick={() => {
             soundFx.playChime();
             onBack();
           }}
-          className={`${isParty ? "btn-party-outline" : "btn-gold-outline"} px-5 py-2.5 rounded-full flex items-center gap-2 text-xs sm:text-sm cursor-pointer`}
+          className={`${isParty ? "btn-party-outline" : "btn-emerald-outline"} px-5 py-2.5 rounded-full flex items-center gap-2 text-xs sm:text-sm cursor-pointer`}
         >
           <ArrowLeft size={15} />
           <span>Kembali ke Awal</span>
@@ -254,7 +254,7 @@ export const FrameScreen: React.FC<FrameScreenProps> = ({
               onNext(currentSelectedSlot);
             }
           }}
-          className={`${isParty ? "btn-party shadow-[0_0_25px_rgba(255,0,127,0.4)]" : "btn-gold shadow-[0_0_20px_rgba(212,175,55,0.3)]"} px-7 py-2.5 rounded-full flex items-center gap-2 text-xs sm:text-sm font-semibold cursor-pointer`}
+          className={`${isParty ? "btn-party shadow-[0_0_25px_rgba(255,0,127,0.4)]" : "btn-emerald shadow-[0_0_20px_rgba(4,120,87,0.3)]"} px-7 py-2.5 rounded-full flex items-center gap-2 text-xs sm:text-sm font-semibold cursor-pointer`}
         >
           <Camera size={16} />
           <span>Mulai Pemotretan ({currentSelectedSlot?.name || "Pilih Bingkai"})</span>
