@@ -177,14 +177,6 @@ const SelectableFrameCard: React.FC<{
           </div>
         )}
       </div>
-
-      {/* Floating Badges Directly on the Frame */}
-      {/* Top Left: Frame Name Pill */}
-      <div className={`absolute top-2.5 left-2.5 z-20 px-3 py-1 rounded-full text-[11px] font-bold shadow-md backdrop-blur-md truncate max-w-[70%] ${
-        isParty ? "bg-white/95 border border-purple-300 text-[#622599]" : "bg-black/85 border border-amber-400/50 font-cinzel text-amber-200"
-      }`}>
-        {slot.name || `Desain ${index + 1}`}
-      </div>
     </button>
   );
 };
@@ -257,7 +249,7 @@ export const FrameScreen: React.FC<FrameScreenProps> = ({
           className={`${isParty ? "btn-party shadow-[0_0_25px_rgba(255,0,127,0.4)]" : "btn-emerald shadow-[0_0_20px_rgba(4,120,87,0.3)]"} px-7 py-2.5 rounded-full flex items-center gap-2 text-xs sm:text-sm font-semibold cursor-pointer`}
         >
           <Camera size={16} />
-          <span>Mulai Pemotretan ({currentSelectedSlot?.name || "Pilih Bingkai"})</span>
+          <span>Mulai Pemotretan</span>
         </button>
       </div>
     </div>
