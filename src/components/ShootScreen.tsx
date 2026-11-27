@@ -531,11 +531,6 @@ export const ShootScreen: React.FC<ShootScreenProps> = ({
               <span>{isFullscreen ? "KELUAR PENUH" : "LAYAR PENUH"}</span>
             </button>
           </div>
-
-          {/* 0/X foto • Tekan Jepret! */}
-          <div className="bg-black/65 backdrop-blur-md border border-white/20 text-white px-3 py-1.5 rounded-md text-[11px] sm:text-xs font-mono font-semibold shadow">
-            {capturedPhotos.length}/{layout.totalPhotos} foto • {isShooting ? `Mengambil Foto #${currentShotIndex}...` : "Tekan Jepret!"}
-          </div>
         </div>
 
         {/* Top-Right: PRATINJAU CARD (Matching Reference Image) */}
