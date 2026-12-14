@@ -731,33 +731,6 @@ export const ReviewScreen: React.FC<ReviewScreenProps> = ({
             </div>
           </div>
 
-          {/* Top 6 Filters Grid */}
-          <div className="grid grid-cols-3 gap-1.5 mb-2">
-            {PHOTO_FILTERS.slice(0, 6).map((f: CameraFilter) => {
-              const isSelected = selectedFilterId === f.id;
-              return (
-                <button
-                  key={f.id}
-                  onClick={() => {
-                    soundFx.playChime();
-                    onChangeFilter(f.id);
-                  }}
-                  className={`py-1 px-1.5 rounded-lg text-[11px] transition-all flex items-center justify-center gap-1 border cursor-pointer ${isSelected
-                      ? isParty
-                        ? "bg-purple-100 border-purple-500 text-purple-900 font-bold shadow-sm"
-                        : "bg-amber-400/25 border-amber-400 text-amber-200 font-semibold shadow-[0_0_10px_rgba(212,175,55,0.25)]"
-                      : isParty
-                        ? "bg-white/80 border-purple-200/60 text-purple-800 hover:bg-white hover:text-purple-950"
-                        : "bg-white/5 border-white/10 text-stone-400 hover:bg-white/10 hover:text-stone-200"
-                    }`}
-                >
-                  <span className="text-xs">{f.emoji}</span>
-                  <span className="truncate">{f.name.split(" ")[0]}</span>
-                </button>
-              );
-            })}
-          </div>
-
           {/* Center: Big Active Photo Display */}
           <div className={`flex-1 min-h-0 rounded-xl overflow-hidden relative border-2 ${isParty ? "border-purple-300/80 bg-black shadow-md" : "border-amber-400/30 bg-stone-950 shadow-inner"
             } flex items-center justify-center mb-2.5`}>
