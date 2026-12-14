@@ -448,17 +448,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       <div className="absolute w-[500px] h-[500px] rounded-full border border-pink-400/20 pointer-events-none animate-[pulse_6s_ease-in-out_infinite]" />
       <div className="absolute w-[680px] h-[680px] rounded-full border border-sky-400/15 pointer-events-none" />
 
-      {/* GREAS HEVELORA 42 Logo */}
-      <div className="relative mb-4">
-        <img
-          src="/greas-logo.png"
-          alt="GREAS HEVELORA 42"
-          className="h-28 sm:h-36 md:h-44 w-auto object-contain drop-shadow-[0_10px_28px_rgba(236,72,153,0.22)] hover:scale-105 transition-transform duration-300"
-        />
-      </div>
-
       {/* Subtitle Pill */}
-      <div className="flex items-center gap-3 mb-2">
+      <div className="flex items-center gap-3 mb-4">
         <div className="w-12 h-[1px] bg-gradient-to-r from-transparent to-pink-400/60" />
         <span className="px-5 py-1.5 rounded-full bg-white/95 border border-pink-300/60 text-pink-600 font-cinzel text-xs tracking-[0.25em] uppercase shadow-xs font-semibold">
           {weddingConfig.venueText || "PHOTOBOOTH EDITION"}
@@ -466,17 +457,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         <div className="w-12 h-[1px] bg-gradient-to-l from-transparent to-sky-400/60" />
       </div>
 
-      {/* Main Title */}
-      <h1
-        className="font-sans font-black text-4xl sm:text-5xl md:text-6xl lg:text-7xl py-2 px-6 my-1 drop-shadow-xs leading-tight overflow-visible tracking-tight"
-        style={{
-          background: "linear-gradient(135deg, #EC4899 0%, #A855F7 45%, #38BDF8 80%, #34D399 100%)",
-          WebkitBackgroundClip: "text",
-          WebkitTextFillColor: "transparent",
-        }}
-      >
-        GREAS HEVELORA 42
-      </h1>
+      {/* GREAS HEVELORA 42 Centerpiece Logo */}
+      <div className="relative my-2 flex items-center justify-center">
+        <img
+          src="/greas-logo.png"
+          alt="GREAS HEVELORA 42"
+          className="h-40 sm:h-52 md:h-60 w-auto object-contain drop-shadow-[0_12px_32px_rgba(236,72,153,0.25)] hover:scale-105 transition-transform duration-300"
+        />
+      </div>
 
       {/* Date */}
       <div className="flex items-center justify-center mt-2 mb-8">
