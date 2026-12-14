@@ -12,12 +12,12 @@ import {
 } from "./types";
 
 export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
-  brideName: "Yunita",
-  groomName: "Dafi",
-  weddingDate: "28 November 2026",
-  venueText: "The Wedding Celebration",
-  hashtag: "#YunitaDafiWedding",
-  footerText: "The Wedding of Yunita & Dafi • 28 November 2026",
+  brideName: "Greas",
+  groomName: "Hevelora 42",
+  weddingDate: "2026",
+  venueText: "PHOTOBOOTH EDITION",
+  hashtag: "#GreasHevelora42",
+  footerText: "GREAS HEVELORA 42 • Yodha Photobooth",
 };
 
 export const DEFAULT_PARTY_CONFIG: PartyConfig = {

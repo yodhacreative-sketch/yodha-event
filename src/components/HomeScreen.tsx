@@ -440,52 +440,57 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   }
 
   // ----------------------------------------------------
-  // TEMA WEDDING (EMERALD GREEN & WHITE: YUNITA & DAFI)
+  // TEMA GREAS HEVELORA 42 (PASTEL PINK, LAVENDER, MINT & SKY)
   // ----------------------------------------------------
   return (
     <div className="flex-1 flex flex-col items-center justify-center px-4 py-8 relative text-center">
-      {/* Background Decorative Rings in Soft Emerald */}
-      <div className="absolute w-[500px] h-[500px] rounded-full border border-emerald-500/15 pointer-events-none animate-[pulse_6s_ease-in-out_infinite]" />
-      <div className="absolute w-[680px] h-[680px] rounded-full border border-emerald-600/10 pointer-events-none" />
+      {/* Background Decorative Rings in Soft Pastel Pink & Sky */}
+      <div className="absolute w-[500px] h-[500px] rounded-full border border-pink-400/20 pointer-events-none animate-[pulse_6s_ease-in-out_infinite]" />
+      <div className="absolute w-[680px] h-[680px] rounded-full border border-sky-400/15 pointer-events-none" />
 
-      {/* Wedding Monogram Seal */}
-      <div className="relative mb-5">
-        <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-2 border-emerald-300/80 p-1 flex items-center justify-center bg-gradient-to-tr from-[#064E3B] via-[#047857] to-[#10B981] shadow-[0_10px_35px_rgba(4,120,87,0.3)]">
-          <div className="w-full h-full rounded-full border border-white/40 flex items-center justify-center bg-black/10 backdrop-blur-xs">
-            <span className="font-script text-3xl sm:text-4xl text-white font-bold drop-shadow-md">
-              {weddingConfig.brideName.charAt(0)}&{weddingConfig.groomName.charAt(0)}
-            </span>
-          </div>
-        </div>
+      {/* GREAS HEVELORA 42 Logo */}
+      <div className="relative mb-4">
+        <img
+          src="/greas-logo.png"
+          alt="GREAS HEVELORA 42"
+          className="h-28 sm:h-36 md:h-44 w-auto object-contain drop-shadow-[0_10px_28px_rgba(236,72,153,0.22)] hover:scale-105 transition-transform duration-300"
+        />
       </div>
 
       {/* Subtitle Pill */}
       <div className="flex items-center gap-3 mb-2">
-        <div className="w-12 h-[1px] bg-gradient-to-r from-transparent to-emerald-600/60" />
-        <span className="px-5 py-1.5 rounded-full bg-white/95 border border-emerald-600/30 text-emerald-800 font-cinzel text-xs tracking-[0.25em] uppercase shadow-xs">
-          The Wedding Celebration
+        <div className="w-12 h-[1px] bg-gradient-to-r from-transparent to-pink-400/60" />
+        <span className="px-5 py-1.5 rounded-full bg-white/95 border border-pink-300/60 text-pink-600 font-cinzel text-xs tracking-[0.25em] uppercase shadow-xs font-semibold">
+          {weddingConfig.venueText || "PHOTOBOOTH EDITION"}
         </span>
-        <div className="w-12 h-[1px] bg-gradient-to-l from-transparent to-emerald-600/60" />
+        <div className="w-12 h-[1px] bg-gradient-to-l from-transparent to-sky-400/60" />
       </div>
 
-      {/* Bride & Groom Name */}
-      <h1 className="font-script text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-emerald-950 py-2 px-6 my-1 drop-shadow-xs leading-tight overflow-visible">
-        {weddingConfig.brideName} & {weddingConfig.groomName}
+      {/* Main Title */}
+      <h1
+        className="font-sans font-black text-4xl sm:text-5xl md:text-6xl lg:text-7xl py-2 px-6 my-1 drop-shadow-xs leading-tight overflow-visible tracking-tight"
+        style={{
+          background: "linear-gradient(135deg, #EC4899 0%, #A855F7 45%, #38BDF8 80%, #34D399 100%)",
+          WebkitBackgroundClip: "text",
+          WebkitTextFillColor: "transparent",
+        }}
+      >
+        GREAS HEVELORA 42
       </h1>
 
       {/* Date */}
       <div className="flex items-center justify-center mt-2 mb-8">
-        <span className="px-5 py-1.5 rounded-full bg-white/95 border border-emerald-200 text-emerald-800 font-cinzel text-xs sm:text-sm tracking-[0.2em] uppercase shadow-xs">
-          {weddingConfig.weddingDate || (weddingConfig as any).eventDate || "28 November 2026"}
+        <span className="px-5 py-1.5 rounded-full bg-white/95 border border-sky-200 text-sky-700 font-cinzel text-xs sm:text-sm tracking-[0.2em] uppercase shadow-xs font-semibold">
+          {weddingConfig.weddingDate || "2026"}
         </span>
       </div>
 
-      {/* Wedding Button */}
+      {/* Start Button */}
       <button
         onClick={handleStartClick}
-        className="px-10 py-4 sm:px-14 sm:py-5 rounded-full border border-emerald-300/40 bg-gradient-to-r from-[#064E3B] via-[#047857] to-[#059669] hover:from-[#046A38] hover:to-[#10B981] text-white flex items-center justify-center gap-3 text-base sm:text-lg font-semibold tracking-wider cursor-pointer shadow-[0_10px_35px_rgba(4,120,87,0.35)] transition-all hover:scale-105 active:scale-95"
+        className="px-10 py-4 sm:px-14 sm:py-5 rounded-full border border-white/50 bg-gradient-to-r from-pink-500 via-purple-500 to-sky-500 hover:from-pink-400 hover:via-purple-400 hover:to-sky-400 text-white flex items-center justify-center gap-3 text-base sm:text-lg font-semibold tracking-wider cursor-pointer shadow-[0_10px_35px_rgba(236,72,153,0.35)] transition-all hover:scale-105 active:scale-95"
       >
-        <Heart size={20} className="text-emerald-200 animate-pulse fill-emerald-200/50" />
+        <Sparkles size={20} className="text-pink-100 animate-pulse" />
         <span>Sentuh Layar untuk Mulai</span>
       </button>
     </div>

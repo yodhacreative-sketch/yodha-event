@@ -422,7 +422,7 @@ export const App: React.FC = () => {
     <div className={`min-h-[100dvh] h-[100dvh] max-h-[100dvh] w-full max-w-full flex flex-col justify-between relative overflow-hidden transition-colors duration-500 ${
       isParty
         ? "bg-gradient-to-br from-[#FAF8FD] via-[#F4F9FD] to-[#FFF9F2] text-slate-800"
-        : "bg-gradient-to-br from-[#F4FAF6] via-[#FFFFFF] to-[#EAF5EE] text-emerald-950"
+        : "bg-gradient-to-br from-[#FFF1F7] via-[#F8F6FF] to-[#ECFDF9] text-slate-800"
     }`}>
       {/* Top Header (Hidden on shoot screen) */}
       {currentScreen !== "shoot" && (
