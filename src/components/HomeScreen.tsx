@@ -443,7 +443,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   // TEMA GREAS HEVELORA 42 (PASTEL PINK, LAVENDER, MINT & SKY)
   // ----------------------------------------------------
   return (
-    <div className="flex-1 flex flex-col items-center justify-center px-4 py-8 relative text-center">
+    <div className="flex-1 w-full flex flex-col items-center justify-center px-4 py-8 relative text-center">
       {/* Background Decorative Rings in Soft Pastel Pink & Sky */}
       <div className="absolute w-[500px] h-[500px] rounded-full border border-pink-400/20 pointer-events-none animate-[pulse_6s_ease-in-out_infinite]" />
       <div className="absolute w-[680px] h-[680px] rounded-full border border-sky-400/15 pointer-events-none" />
@@ -488,7 +488,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       {/* Start Button */}
       <button
         onClick={handleStartClick}
-        className="px-10 py-4 sm:px-14 sm:py-5 rounded-full border border-white/50 bg-gradient-to-r from-pink-500 via-purple-500 to-sky-500 hover:from-pink-400 hover:via-purple-400 hover:to-sky-400 text-white flex items-center justify-center gap-3 text-base sm:text-lg font-semibold tracking-wider cursor-pointer shadow-[0_10px_35px_rgba(236,72,153,0.35)] transition-all hover:scale-105 active:scale-95"
+        className="mx-auto px-10 py-4 sm:px-14 sm:py-5 rounded-full border border-white/50 bg-gradient-to-r from-pink-500 via-purple-500 to-sky-500 hover:from-pink-400 hover:via-purple-400 hover:to-sky-400 text-white flex items-center justify-center gap-3 text-base sm:text-lg font-semibold tracking-wider cursor-pointer shadow-[0_10px_35px_rgba(236,72,153,0.35)] transition-all hover:scale-105 active:scale-95"
       >
         <Sparkles size={20} className="text-pink-100 animate-pulse" />
         <span>Sentuh Layar untuk Mulai</span>
