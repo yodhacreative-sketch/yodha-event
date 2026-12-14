@@ -433,7 +433,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           }}
         >
           <Camera size={26} className="text-white group-hover:scale-115 transition-transform drop-shadow" />
-          <span>Sentuh Layar untuk Mulai</span>
+          <span>START</span>
         </button>
       </div>
     );
@@ -471,7 +471,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-8 py-3.5 sm:px-12 sm:py-4 rounded-full border-2 border-white/80 bg-gradient-to-r from-pink-500/95 via-purple-500/95 to-sky-500/95 hover:from-pink-400 hover:via-purple-400 hover:to-sky-400 backdrop-blur-sm text-white flex items-center justify-center gap-2.5 text-sm sm:text-base font-bold tracking-wider cursor-pointer shadow-[0_10px_35px_rgba(236,72,153,0.45)] transition-all hover:scale-105 active:scale-95 whitespace-nowrap z-20"
         >
           <Sparkles size={18} className="text-pink-100 animate-pulse" />
-          <span>Sentuh Layar untuk Mulai</span>
+          <span>START</span>
         </button>
       </div>
 
