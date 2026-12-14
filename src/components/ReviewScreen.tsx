@@ -211,327 +211,155 @@ export const ReviewScreen: React.FC<ReviewScreenProps> = ({
   // ================= FULL-SCREEN RETAKE VIEW (Matches ShootScreen) =================
   if (retakeIdx !== null) {
     return (
-      <div className="flex-1 flex flex-col max-w-[1750px] mx-auto w-full px-2 sm:px-6 py-1 relative h-full overflow-y-auto lg:overflow-hidden min-h-0">
+      <div className="fixed inset-0 z-50 bg-black flex flex-col justify-between overflow-hidden select-none">
         {/* Shutter Flash Overlay */}
         {isRetakeFlashing && <div className="camera-flash" />}
 
-        {/* 2-Column Grid Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-5 flex-1 items-stretch min-h-0">
-          {/* ================= LEFT COLUMN: Camera Feed & Controls ================= */}
-          <div className="lg:col-span-8 xl:col-span-9 flex flex-col justify-between min-h-0">
-            {/* Left Header */}
-            <div className="flex items-center justify-between mb-1.5 px-1 shrink-0">
-              <div className="flex items-center gap-2 sm:gap-3">
-                <button
-                  onClick={() => {
-                    soundFx.playChime();
-                    setRetakeIdx(null);
-                  }}
-                  disabled={retakeCountdown !== null}
-                  className="btn-gold-outline px-3 py-1 rounded-full text-xs cursor-pointer hover:scale-105 transition-transform flex items-center gap-1 font-medium"
-                >
-                  <span>←</span>
-                  <span>Batal</span>
-                </button>
-                <span className="font-cinzel text-xs sm:text-sm tracking-wider text-amber-300 uppercase font-semibold">
-                  Foto Ulang: Foto #{retakeIdx + 1}
-                </span>
-                <span className="text-xs text-stone-400 hidden sm:inline">
-                  • Posisikan diri Anda, lalu tekan tombol Ambil Foto Ulang
-                </span>
-              </div>
+        {/* Fullscreen Edge-to-Edge Camera */}
+        <div className="absolute inset-0 w-full h-full overflow-hidden flex items-center justify-center bg-black">
+          <video
+            ref={singleVideoRef}
+            autoPlay
+            playsInline
+            muted
+            className="w-full h-full object-cover transition-transform duration-300"
+            style={{
+              filter: currentFilterObj?.css || "none",
+              transform: `${mirror ? "scaleX(-1)" : ""} ${cameraRotation ? `rotate(${cameraRotation}deg)` : ""}`.trim() || undefined,
+              ...(cameraRotation === 90 || cameraRotation === 270
+                ? {
+                  position: "absolute",
+                  width: "180%",
+                  height: "180%",
+                  objectFit: "cover",
+                }
+                : {}),
+            }}
+          />
+        </div>
+
+        {/* Top & Bottom Vignette Gradients */}
+        <div className="absolute top-0 inset-x-0 h-32 bg-gradient-to-b from-black/70 via-black/30 to-transparent pointer-events-none z-10" />
+        <div className="absolute bottom-0 inset-x-0 h-36 bg-gradient-to-t from-black/75 via-black/35 to-transparent pointer-events-none z-10" />
+
+        {/* Countdown Overlay */}
+        {retakeCountdown !== null && (
+          <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px] flex flex-col items-center justify-center z-40 pointer-events-none">
+            <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full border-4 border-emerald-400 bg-black/80 shadow-[0_0_60px_rgba(16,185,129,0.8)] flex items-center justify-center animate-[ping_1s_cubic-bezier(0,0,0.2,1)_infinite]">
+              <span className="font-mono text-6xl sm:text-7xl font-extrabold text-emerald-300">
+                {retakeCountdown}
+              </span>
             </div>
+            <span className="mt-4 font-mono font-bold text-2xl sm:text-3xl text-white drop-shadow tracking-wider uppercase">
+              Senyum!
+            </span>
+          </div>
+        )}
 
-            {/* Main Camera Viewport Area */}
-            <div className="flex-1 min-h-0 flex items-center justify-center p-0.5 sm:p-1 relative w-full overflow-hidden">
+        {/* Top Overlay Row */}
+        <div className="relative z-20 flex items-start justify-between p-3 sm:p-5 w-full pointer-events-auto">
+          {/* Top-Left: LIVE Badge */}
+          <div className="flex items-center gap-2">
+            <div className="bg-black/65 backdrop-blur-md border border-white/20 text-white px-2.5 py-1 rounded-md text-[10px] sm:text-xs font-mono font-extrabold flex items-center gap-1.5 shadow">
+              <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+              <span>LIVE • ULANG #{retakeIdx + 1}</span>
+            </div>
+          </div>
+
+          {/* Top-Right: PRATINJAU Card */}
+          <div className="flex flex-col items-end gap-1.5">
+            <div className="bg-black/80 backdrop-blur-md border-2 border-white/20 rounded-xl shadow-2xl p-2 w-[115px] sm:w-[135px] md:w-[145px] flex flex-col items-center">
+              <div className="text-[10px] font-mono font-extrabold text-white tracking-widest uppercase mb-1.5 text-center">
+                PRATINJAU
+              </div>
               <div
-                className="h-full w-auto max-h-[48vh] sm:max-h-[58vh] lg:max-h-[78vh] xl:max-h-[82vh] 2xl:max-h-[85vh] max-w-full rounded-2xl overflow-hidden relative border-2 border-amber-400/40 bg-stone-950 shadow-[0_25px_60px_rgba(0,0,0,0.9)] flex items-center justify-center transition-all duration-300"
-                style={{
-                  aspectRatio: `${targetPhotoRatio}`,
-                }}
+                className="w-full rounded-md overflow-hidden border border-white/20 bg-stone-900 shadow relative flex items-center justify-center"
+                style={{ aspectRatio: `${effectiveFrameRatio}` }}
               >
-                <video
-                  ref={singleVideoRef}
-                  autoPlay
-                  playsInline
-                  muted
-                  className="w-full h-full object-cover transition-transform duration-300"
-                  style={{
-                    filter: currentFilterObj?.css || "none",
-                    transform: `${mirror ? "scaleX(-1)" : ""} ${cameraRotation ? `rotate(${cameraRotation}deg)` : ""}`.trim() || undefined,
-                    ...(cameraRotation === 90 || cameraRotation === 270
-                      ? {
-                        position: "absolute",
-                        width: "180%",
-                        height: "180%",
-                        objectFit: "cover",
-                      }
-                      : {}),
-                  }}
-                />
-
-                {/* Corner Golden Framing Brackets */}
-                <div className="absolute top-2.5 left-2.5 w-4 h-4 border-t-2 border-l-2 border-amber-400/70 pointer-events-none z-10" />
-                <div className="absolute top-2.5 right-2.5 w-4 h-4 border-t-2 border-r-2 border-amber-400/70 pointer-events-none z-10" />
-                <div className="absolute bottom-2.5 left-2.5 w-4 h-4 border-b-2 border-l-2 border-amber-400/70 pointer-events-none z-10" />
-                <div className="absolute bottom-2.5 right-2.5 w-4 h-4 border-b-2 border-r-2 border-amber-400/70 pointer-events-none z-10" />
-
-                {/* Countdown Overlay */}
-                {retakeCountdown !== null && (
-                  <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px] flex flex-col items-center justify-center z-20">
-                    <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-full border-4 border-amber-400/70 flex items-center justify-center bg-stone-900/85 shadow-[0_0_50px_rgba(212,175,55,0.7)] animate-[ping_1s_cubic-bezier(0,0,0.2,1)_infinite]">
-                      <span className="font-cinzel text-5xl sm:text-6xl font-bold text-gold-gradient">
-                        {retakeCountdown}
-                      </span>
+                {customOverlayUrl ? (
+                  <div className="relative w-full h-full flex items-center justify-center select-none overflow-hidden">
+                    <div className="absolute inset-0 w-full h-full z-10 pointer-events-none">
+                      {activeBoxes.map((box, slotIdx) => {
+                        const shotIdx = getBoxShotIndex(slotIdx, activeBoxes, layout);
+                        const shotPhoto = photos[shotIdx];
+                        const isTarget = shotIdx === retakeIdx;
+                        return (
+                          <div
+                            key={box.id || slotIdx}
+                            className={`absolute rounded overflow-hidden flex items-center justify-center transition-all ${
+                              isTarget
+                                ? "bg-emerald-400/30 border-2 border-emerald-400 animate-pulse z-10"
+                                : shotPhoto
+                                ? "bg-black"
+                                : "bg-stone-800/80 border border-stone-700"
+                            }`}
+                            style={{
+                              left: `${box.x}%`,
+                              top: `${box.y}%`,
+                              width: `${box.w}%`,
+                              height: `${box.h}%`,
+                            }}
+                          >
+                            {isTarget ? (
+                              <Camera size={10} className="animate-bounce text-emerald-300" />
+                            ) : shotPhoto ? (
+                              <img src={shotPhoto} alt={`Shot ${shotIdx + 1}`} className="w-full h-full object-cover" />
+                            ) : (
+                              <span className="text-[7px] font-mono font-bold text-stone-400">#{shotIdx + 1}</span>
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
-                    <span className="mt-3 font-script text-2xl sm:text-3xl text-amber-200 drop-shadow">
-                      Bersiaplah... Senyum!
-                    </span>
+                    <img
+                      src={customOverlayUrl}
+                      alt="Bingkai Kustom"
+                      className="h-full w-auto max-h-full block pointer-events-none z-20 drop-shadow select-none"
+                    />
+                  </div>
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-[9px] text-white/60 font-mono">
+                    Foto #{retakeIdx + 1}
                   </div>
                 )}
               </div>
             </div>
+          </div>
+        </div>
 
-            {/* Left Column Bottom Bar: Batal Button */}
-            <div className="flex items-center justify-start mt-2 px-1">
-              <button
-                onClick={() => {
-                  soundFx.playChime();
-                  setRetakeIdx(null);
-                }}
-                disabled={retakeCountdown !== null}
-                className="btn-gold-outline px-5 py-2 rounded-full text-xs cursor-pointer hover:scale-105 transition-transform"
-              >
-                Batal
-              </button>
-            </div>
+        {/* Bottom Overlay Row */}
+        <div className="relative z-20 flex items-center justify-between p-3 sm:p-6 w-full pointer-events-auto">
+          {/* Bottom-Left: Batal Button */}
+          <button
+            onClick={() => {
+              soundFx.playChime();
+              setRetakeIdx(null);
+            }}
+            disabled={retakeCountdown !== null}
+            className="bg-black/65 hover:bg-black/85 backdrop-blur-md border border-white/25 hover:border-emerald-400 text-white hover:text-emerald-300 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full font-sans font-semibold text-xs sm:text-sm tracking-wide shadow-xl flex items-center gap-2 cursor-pointer disabled:opacity-40 transition-all hover:scale-105 active:scale-95"
+          >
+            <span>←</span>
+            <span>Batal</span>
+          </button>
+
+          {/* Bottom-Center: Big White Circular Shutter Button */}
+          <div className="absolute left-1/2 -translate-x-1/2 bottom-6 sm:bottom-8 md:bottom-10">
+            <button
+              onClick={captureSingleShot}
+              disabled={retakeCountdown !== null}
+              className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white hover:bg-stone-100 active:scale-90 border-4 sm:border-[5px] border-stone-200 shadow-[0_0_35px_rgba(255,255,255,0.85)] flex items-center justify-center cursor-pointer disabled:opacity-40 transition-all duration-150 group"
+              title="Ambil Foto Ulang"
+            >
+              <div className="w-15 h-15 sm:w-18 sm:h-18 rounded-full border-2 border-stone-400 flex items-center justify-center">
+                <Camera size={32} className="text-stone-800 group-hover:scale-110 transition-transform" />
+              </div>
+            </button>
           </div>
 
-          {/* ================= RIGHT COLUMN: Live Strip Preview & Ambil Foto ================= */}
-          <div className="lg:col-span-4 xl:col-span-3 flex flex-col justify-between min-h-0 bg-stone-900/30 border border-amber-400/15 rounded-2xl p-2.5 sm:p-3 backdrop-blur-sm shadow-xl">
-            {/* Top Bar of Right Column: Camera Rotate Toggle & Mirror Toggle */}
-            <div className="flex items-center justify-end gap-2 mb-1.5">
-              {onChangeCameraRotation && (
-                <button
-                  onClick={() => {
-                    soundFx.playChime();
-                    const next = (cameraRotation === 0 ? 90 : cameraRotation === 90 ? 180 : cameraRotation === 180 ? 270 : 0) as 0 | 90 | 180 | 270;
-                    onChangeCameraRotation(next);
-                  }}
-                  className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs border transition-all cursor-pointer ${cameraRotation !== 0
-                      ? "bg-amber-400/20 border-amber-400/50 text-amber-200 shadow-[0_0_10px_rgba(212,175,55,0.2)]"
-                      : "bg-white/5 border-white/10 text-stone-400 hover:text-stone-200"
-                    }`}
-                  title="Putar Orientasi Kamera (0° / 90° / 180° / 270°)"
-                >
-                  <RotateCw size={13} />
-                  <span>Rotasi {cameraRotation}°</span>
-                </button>
-              )}
-
-              <button
-                onClick={() => {
-                  soundFx.playChime();
-                  setMirror(!mirror);
-                }}
-                className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs border transition-all cursor-pointer ${mirror
-                    ? "bg-amber-400/20 border-amber-400/50 text-amber-200 shadow-[0_0_10px_rgba(212,175,55,0.2)]"
-                    : "bg-white/5 border-white/10 text-stone-400 hover:text-stone-200"
-                  }`}
-                title="Cermin / Flip Kamera"
-              >
-                <FlipHorizontal size={14} />
-                <span>Mirror {mirror ? "ON" : "OFF"}</span>
-              </button>
-            </div>
-
-            {/* Center: Live Frame / Strip Mockup for Retake */}
-            <div className="flex-1 flex items-center justify-center min-h-0 py-1">
-              {customOverlayUrl ? (
-                /* Custom Uploaded Frame Overlay Mockup */
-                <div className="relative h-full max-h-[46vh] xl:max-h-[50vh] w-fit rounded-xl overflow-hidden border border-amber-400/40 shadow-2xl select-none mx-auto flex items-center justify-center bg-stone-950">
-                  {/* Photo Boxes beneath custom overlay */}
-                  <div className="absolute inset-0 w-full h-full z-10 pointer-events-none">
-                    {(photoBoxes && photoBoxes.length > 0
-                      ? photoBoxes
-                      : getDefaultBoxesForLayout(layout.id)
-                    ).map((box, slotIdx) => {
-                      const shotIdx = getBoxShotIndex(slotIdx, activeBoxes, layout);
-                      const isRetakeTarget = shotIdx === retakeIdx;
-                      const photoSrc = photos[shotIdx];
-
-                      return (
-                        <div
-                          key={box.id || slotIdx}
-                          className={`absolute rounded overflow-hidden flex items-center justify-center transition-all ${isRetakeTarget
-                              ? "bg-amber-400/20 border-2 border-amber-400 animate-pulse z-10"
-                              : photoSrc
-                                ? "bg-black"
-                                : "bg-stone-800 border border-stone-700"
-                            }`}
-                          style={{
-                            left: `${box.x}%`,
-                            top: `${box.y}%`,
-                            width: `${box.w}%`,
-                            height: `${box.h}%`,
-                          }}
-                        >
-                          {isRetakeTarget ? (
-                            <div className="flex flex-col items-center gap-0.5 text-amber-300">
-                              <Camera size={14} className="animate-bounce text-amber-400" />
-                              <span className="text-[8px] font-bold text-amber-300 uppercase">
-                                Ulang #{shotIdx + 1}
-                              </span>
-                            </div>
-                          ) : photoSrc ? (
-                            <div className="w-full h-full relative">
-                              <img
-                                src={photoSrc}
-                                alt={`Foto ${shotIdx + 1}`}
-                                className="w-full h-full object-cover"
-                                style={{ filter: currentFilterObj?.css || "none" }}
-                              />
-                              <div className="absolute bottom-1 right-1 bg-black/60 rounded-full p-0.5">
-                                <CheckCircle2 size={11} className="text-amber-400" />
-                              </div>
-                            </div>
-                          ) : (
-                            <span className="text-[8px] font-mono text-stone-400 font-bold">
-                              #{shotIdx + 1}
-                            </span>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  {/* Custom Overlay sits on top so photos peek cleanly through transparent holes */}
-                  <img
-                    src={customOverlayUrl}
-                    alt="Bingkai Kustom"
-                    className="h-full w-auto max-h-[46vh] xl:max-h-[50vh] block pointer-events-none z-20 drop-shadow"
-                    onLoad={(e) => {
-                      const img = e.currentTarget;
-                      if (img.naturalWidth && img.naturalHeight) {
-                        setFrameNaturalRatio(img.naturalWidth / img.naturalHeight);
-                      }
-                    }}
-                  />
-                </div>
-              ) : (
-                /* Built-in Preset Theme Mockup */
-                <div
-                  className={`w-full ${layout.cols === 1 ? "max-w-[190px] xl:max-w-[210px]" : "max-w-[230px] xl:max-w-[260px]"
-                    } h-full max-h-[46vh] xl:max-h-[50vh] rounded-xl overflow-hidden shadow-2xl relative border flex flex-col items-center justify-between p-2 transition-all select-none`}
-                  style={{
-                    aspectRatio: layout.cols === 1 ? "1 / 2.7" : "2 / 3",
-                    background: preset.bgColor,
-                    borderColor: preset.borderColor,
-                  }}
-                >
-                  <div
-                    className="absolute inset-1.5 border rounded-lg pointer-events-none opacity-25"
-                    style={{ borderColor: preset.borderColor }}
-                  />
-
-                  {/* Strip Header: Couple Names */}
-                  <div className="text-center z-10 pt-0.5">
-                    <div
-                      className="text-[7px] sm:text-[8px] tracking-[0.2em] font-cinzel uppercase"
-                      style={{ color: preset.secondaryTextColor }}
-                    >
-                      THE WEDDING OF
-                    </div>
-                    <div
-                      className="font-script text-base sm:text-lg leading-tight mt-0.5"
-                      style={{ color: preset.textColor }}
-                    >
-                      {weddingConfig.brideName} & {weddingConfig.groomName}
-                    </div>
-                  </div>
-
-                  {/* Photo Slots Grid */}
-                  <div
-                    className="w-full px-1 flex-1 min-h-0 z-10 my-1 grid gap-1.5 items-center justify-center"
-                    style={{
-                      gridTemplateColumns: `repeat(${layout.cols}, minmax(0, 1fr))`,
-                      gridTemplateRows: `repeat(${layout.rows}, minmax(0, 1fr))`,
-                    }}
-                  >
-                    {Array.from({ length: layout.totalBoxes || (layout.rows * layout.cols) }).map((_, slotIdx) => {
-                      const shotIdx = getBoxShotIndex(slotIdx, [], layout);
-                      const isRetakeTarget = shotIdx === retakeIdx;
-                      const photoSrc = photos[shotIdx];
-
-                      return (
-                        <div
-                          key={slotIdx}
-                          className={`w-full h-full rounded overflow-hidden relative border transition-all flex items-center justify-center min-h-0 ${isRetakeTarget
-                              ? "border-amber-400 border-2 bg-amber-400/15 shadow-[0_0_15px_rgba(212,175,55,0.4)] animate-pulse"
-                              : photoSrc
-                                ? "border-amber-400/60 shadow-sm"
-                                : "border-white/15 bg-white/5 opacity-70"
-                            }`}
-                          style={{
-                            borderColor: isRetakeTarget ? undefined : preset.borderColor,
-                          }}
-                        >
-                          {isRetakeTarget ? (
-                            <div className="flex flex-col items-center gap-0.5 text-amber-300">
-                              <Camera size={14} className="animate-bounce" />
-                              <span className="text-[8px] font-cinzel uppercase tracking-wider font-semibold">
-                                Ulang #{shotIdx + 1}
-                              </span>
-                            </div>
-                          ) : photoSrc ? (
-                            <div className="w-full h-full relative">
-                              <img
-                                src={photoSrc}
-                                alt={`Foto ${shotIdx + 1}`}
-                                className="w-full h-full object-cover"
-                                style={{
-                                  filter: currentFilterObj?.css || "none",
-                                }}
-                              />
-                              <div className="absolute bottom-1 right-1 bg-black/60 rounded-full p-0.5">
-                                <CheckCircle2 size={11} className="text-amber-400" />
-                              </div>
-                            </div>
-                          ) : (
-                            <span
-                              className="text-[8px] font-mono opacity-50"
-                              style={{ color: preset.secondaryTextColor }}
-                            >
-                              Foto {shotIdx + 1}
-                            </span>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  {/* Strip Footer: Date */}
-                  <div
-                    className="text-[7px] sm:text-[8px] font-sans tracking-wider z-10 pb-0.5"
-                    style={{ color: preset.secondaryTextColor }}
-                  >
-                    {weddingConfig.weddingDate}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Bottom Action: Prominent Ambil Foto Ulang Button */}
-            <div className="mt-2">
-              <button
-                onClick={captureSingleShot}
-                disabled={retakeCountdown !== null}
-                className={`${isParty ? "btn-party" : "btn-gold"} w-full py-3 sm:py-3.5 rounded-xl flex items-center justify-center gap-2 text-xs sm:text-sm font-bold tracking-wider uppercase cursor-pointer shadow-[0_0_25px_rgba(212,175,55,0.4)] hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50`}
-              >
-                <Camera size={18} />
-                <span>Ambil Foto Ulang</span>
-              </button>
-            </div>
+          {/* Bottom-Right: Retake Counter */}
+          <div className="text-right text-white drop-shadow font-mono font-bold text-xs sm:text-sm">
+            <div className="text-sm sm:text-base">#{retakeIdx + 1}/{photos.length}</div>
+            <div className="text-[9px] sm:text-[10px] tracking-widest text-white/80 uppercase">ULANG</div>
           </div>
         </div>
       </div>
