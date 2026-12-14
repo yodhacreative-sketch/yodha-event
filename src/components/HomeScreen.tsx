@@ -449,7 +449,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       <div className="absolute w-[680px] h-[680px] rounded-full border border-sky-400/15 pointer-events-none" />
 
       {/* Subtitle Pill */}
-      <div className="flex items-center gap-3 mb-4">
+      <div className="flex items-center gap-3 mb-3">
         <div className="w-12 h-[1px] bg-gradient-to-r from-transparent to-pink-400/60" />
         <span className="px-5 py-1.5 rounded-full bg-white/95 border border-pink-300/60 text-pink-600 font-cinzel text-xs tracking-[0.25em] uppercase shadow-xs font-semibold">
           {weddingConfig.venueText || "PHOTOBOOTH EDITION"}
@@ -457,23 +457,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         <div className="w-12 h-[1px] bg-gradient-to-l from-transparent to-sky-400/60" />
       </div>
 
-      {/* GREAS HEVELORA 42 Centerpiece Logo */}
-      <div className="relative my-2 flex items-center justify-center">
+      {/* GREAS HEVELORA 42 Logo (above START) */}
+      <div className="relative mb-6 flex items-center justify-center">
         <img
           src="/greas-logo.png"
           alt="GREAS HEVELORA 42"
-          className="h-40 sm:h-52 md:h-60 w-auto object-contain drop-shadow-[0_12px_32px_rgba(236,72,153,0.25)] hover:scale-105 transition-transform duration-300"
+          className="h-32 sm:h-40 md:h-48 w-auto object-contain drop-shadow-[0_12px_32px_rgba(236,72,153,0.25)] hover:scale-105 transition-transform duration-300"
         />
       </div>
 
-      {/* Date */}
-      <div className="flex items-center justify-center mt-2 mb-6">
-        <span className="px-5 py-1.5 rounded-full bg-white/95 border border-sky-200 text-sky-700 font-cinzel text-xs sm:text-sm tracking-[0.2em] uppercase shadow-xs font-semibold">
-          {weddingConfig.weddingDate || "2026"}
-        </span>
-      </div>
-
-      {/* Start Button */}
+      {/* Start Button (Centered) */}
       <button
         onClick={handleStartClick}
         className="mx-auto px-12 py-4 sm:px-16 sm:py-5 rounded-full border-2 border-white/80 bg-gradient-to-r from-pink-500 via-purple-500 to-sky-500 hover:from-pink-400 hover:via-purple-400 hover:to-sky-400 text-white flex items-center justify-center gap-2.5 text-base sm:text-lg font-bold tracking-wider cursor-pointer shadow-[0_10px_35px_rgba(236,72,153,0.4)] transition-all hover:scale-105 active:scale-95"
@@ -481,6 +474,13 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         <Sparkles size={20} className="text-pink-100 animate-pulse" />
         <span>START</span>
       </button>
+
+      {/* Date */}
+      <div className="flex items-center justify-center mt-6">
+        <span className="px-5 py-1.5 rounded-full bg-white/95 border border-sky-200 text-sky-700 font-cinzel text-xs sm:text-sm tracking-[0.2em] uppercase shadow-xs font-semibold">
+          {weddingConfig.weddingDate || "2026"}
+        </span>
+      </div>
     </div>
   );
 };
