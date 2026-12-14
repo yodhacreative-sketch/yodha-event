@@ -457,30 +457,30 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         <div className="w-12 h-[1px] bg-gradient-to-l from-transparent to-sky-400/60" />
       </div>
 
-      {/* GREAS HEVELORA 42 Centerpiece Logo */}
+      {/* GREAS HEVELORA 42 Centerpiece Logo with Start Button in the Middle */}
       <div className="relative my-2 flex items-center justify-center">
         <img
           src="/greas-logo.png"
           alt="GREAS HEVELORA 42"
-          className="h-40 sm:h-52 md:h-60 w-auto object-contain drop-shadow-[0_12px_32px_rgba(236,72,153,0.25)] hover:scale-105 transition-transform duration-300"
+          className="h-44 sm:h-56 md:h-64 w-auto object-contain drop-shadow-[0_12px_32px_rgba(236,72,153,0.25)]"
         />
+
+        {/* Start Button centered right over the logo */}
+        <button
+          onClick={handleStartClick}
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-8 py-3.5 sm:px-12 sm:py-4 rounded-full border-2 border-white/80 bg-gradient-to-r from-pink-500/95 via-purple-500/95 to-sky-500/95 hover:from-pink-400 hover:via-purple-400 hover:to-sky-400 backdrop-blur-sm text-white flex items-center justify-center gap-2.5 text-sm sm:text-base font-bold tracking-wider cursor-pointer shadow-[0_10px_35px_rgba(236,72,153,0.45)] transition-all hover:scale-105 active:scale-95 whitespace-nowrap z-20"
+        >
+          <Sparkles size={18} className="text-pink-100 animate-pulse" />
+          <span>Sentuh Layar untuk Mulai</span>
+        </button>
       </div>
 
       {/* Date */}
-      <div className="flex items-center justify-center mt-2 mb-8">
+      <div className="flex items-center justify-center mt-3">
         <span className="px-5 py-1.5 rounded-full bg-white/95 border border-sky-200 text-sky-700 font-cinzel text-xs sm:text-sm tracking-[0.2em] uppercase shadow-xs font-semibold">
           {weddingConfig.weddingDate || "2026"}
         </span>
       </div>
-
-      {/* Start Button */}
-      <button
-        onClick={handleStartClick}
-        className="mx-auto px-10 py-4 sm:px-14 sm:py-5 rounded-full border border-white/50 bg-gradient-to-r from-pink-500 via-purple-500 to-sky-500 hover:from-pink-400 hover:via-purple-400 hover:to-sky-400 text-white flex items-center justify-center gap-3 text-base sm:text-lg font-semibold tracking-wider cursor-pointer shadow-[0_10px_35px_rgba(236,72,153,0.35)] transition-all hover:scale-105 active:scale-95"
-      >
-        <Sparkles size={20} className="text-pink-100 animate-pulse" />
-        <span>Sentuh Layar untuk Mulai</span>
-      </button>
     </div>
   );
 };
