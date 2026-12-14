@@ -103,17 +103,19 @@ export const Header: React.FC<HeaderProps> = ({
           </>
         ) : (
           <>
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-emerald-300 flex items-center justify-center bg-gradient-to-tr from-[#064E3B] to-[#047857] shadow-sm shrink-0">
-              <span className="font-script text-lg sm:text-xl text-white font-bold">
-                {weddingConfig.brideName.charAt(0)}&{weddingConfig.groomName.charAt(0)}
-              </span>
+            <div className="h-8 sm:h-9 px-1.5 rounded-lg bg-white flex items-center justify-center shadow-sm shrink-0 border border-pink-200">
+              <img
+                src="/greas-logo.png"
+                alt="GREAS HEVELORA 42"
+                className="h-6 sm:h-7 object-contain"
+              />
             </div>
             <div className="flex flex-col min-w-0">
-              <span className="font-bold tracking-[0.16em] text-[9px] sm:text-[11px] text-emerald-700 uppercase truncate">
-                Wedding Photobooth
+              <span className="font-extrabold tracking-[0.16em] text-[9px] sm:text-[11px] text-pink-600 uppercase truncate">
+                YODHA PHOTOBOOTH
               </span>
-              <span className="font-script text-base sm:text-xl text-emerald-950 font-bold leading-tight truncate max-w-[140px] sm:max-w-[280px] md:max-w-none">
-                {weddingConfig.brideName} & {weddingConfig.groomName}
+              <span className="font-sans font-black text-sm sm:text-base text-slate-800 leading-tight truncate max-w-[140px] sm:max-w-[280px] md:max-w-none">
+                GREAS HEVELORA 42
               </span>
             </div>
           </>
