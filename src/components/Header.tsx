@@ -36,20 +36,20 @@ export const Header: React.FC<HeaderProps> = ({
       ? customDesign?.headerBrandText || "Custom Photobooth"
       : isParty
       ? "RAICAB BANJAR V • PHOTOBOOTH"
-      : "Wedding Photobooth";
+      : "PHOTOBOOTH EDITION";
 
   const brandSubtitle =
     isCustom
       ? customDesign?.headerSubtitleText || "Photobooth"
       : isParty
       ? partyConfig?.eventName || "RAIMUNA CABANG V BANJARNEGARA"
-      : `${weddingConfig.brideName} & ${weddingConfig.groomName}`;
+      : "GREAS HEVELORA 42";
 
   return (
     <header className={`w-full px-3 sm:px-6 py-2 sm:py-3 flex items-center justify-between z-30 select-none shrink-0 gap-2 transition-colors ${
       isParty
         ? "bg-white/85 backdrop-blur-md border-b border-orange-200/60 shadow-sm"
-        : "bg-white/85 backdrop-blur-md border-b border-emerald-100 shadow-sm"
+        : "bg-white/85 backdrop-blur-md border-b border-pink-100 shadow-sm"
     }`}>
       {/* Left: Branding */}
       <div className="flex items-center gap-2 sm:gap-3 min-w-0">

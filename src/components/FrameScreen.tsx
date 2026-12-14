@@ -203,8 +203,8 @@ export const FrameScreen: React.FC<FrameScreenProps> = ({
     <div className="flex-1 flex flex-col max-w-full mx-auto w-full px-2 sm:px-4 md:px-6 py-1 sm:py-2 justify-between min-h-0 h-full overflow-hidden">
       {/* Title */}
       <div className="text-center mb-1 sm:mb-2 shrink-0">
-        <h2 className={`text-2xl sm:text-3xl mt-0 ${isParty ? "font-sans font-black bg-gradient-to-r from-[#FF7A00] via-[#F9B708] to-[#00A3E0] bg-clip-text text-transparent drop-shadow-sm" : "font-serif text-emerald-950 font-bold"}`}>
-          {isParty ? `Pilih Bingkai ${partyConfig?.title || "RAICAB BANJAR V"}` : "Pilih Desain Bingkai Wedding"}
+        <h2 className={`text-2xl sm:text-3xl mt-0 ${isParty ? "font-sans font-black bg-gradient-to-r from-[#FF7A00] via-[#F9B708] to-[#00A3E0] bg-clip-text text-transparent drop-shadow-sm" : "font-sans font-black bg-gradient-to-r from-pink-500 via-purple-500 to-sky-500 bg-clip-text text-transparent drop-shadow-xs"}`}>
+          {isParty ? `Pilih Bingkai ${partyConfig?.title || "RAICAB BANJAR V"}` : "Pilih Desain Bingkai"}
         </h2>
       </div>
 
@@ -227,13 +227,13 @@ export const FrameScreen: React.FC<FrameScreenProps> = ({
       </div>
 
       {/* Navigation Buttons */}
-      <div className={`flex items-center justify-between mt-2 sm:mt-3 pt-2.5 border-t shrink-0 ${isParty ? "border-purple-200/60" : "border-emerald-200/60"}`}>
+      <div className={`flex items-center justify-between mt-2 sm:mt-3 pt-2.5 border-t shrink-0 ${isParty ? "border-purple-200/60" : "border-pink-200/60"}`}>
         <button
           onClick={() => {
             soundFx.playChime();
             onBack();
           }}
-          className={`${isParty ? "btn-party-outline" : "btn-emerald-outline"} px-5 py-2.5 rounded-full flex items-center gap-2 text-xs sm:text-sm cursor-pointer`}
+          className={`${isParty ? "btn-party-outline" : "bg-white/90 hover:bg-pink-50 border border-pink-300 text-pink-600 font-semibold"} px-5 py-2.5 rounded-full flex items-center gap-2 text-xs sm:text-sm cursor-pointer transition-all`}
         >
           <ArrowLeft size={15} />
           <span>Kembali ke Awal</span>
@@ -246,7 +246,7 @@ export const FrameScreen: React.FC<FrameScreenProps> = ({
               onNext(currentSelectedSlot);
             }
           }}
-          className={`${isParty ? "btn-party shadow-[0_0_25px_rgba(255,0,127,0.4)]" : "btn-emerald shadow-[0_0_20px_rgba(4,120,87,0.3)]"} px-7 py-2.5 rounded-full flex items-center gap-2 text-xs sm:text-sm font-semibold cursor-pointer`}
+          className={`${isParty ? "btn-party shadow-[0_0_25px_rgba(255,0,127,0.4)]" : "bg-gradient-to-r from-pink-500 via-purple-500 to-sky-500 hover:from-pink-400 hover:to-sky-400 text-white shadow-[0_0_20px_rgba(236,72,153,0.35)]"} px-7 py-2.5 rounded-full flex items-center gap-2 text-xs sm:text-sm font-semibold cursor-pointer transition-all hover:scale-105 active:scale-95`}
         >
           <Camera size={16} />
           <span>Mulai Pemotretan</span>

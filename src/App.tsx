@@ -565,18 +565,18 @@ export const App: React.FC = () => {
         <footer className={`w-full py-2 px-3 sm:px-6 flex items-center justify-between text-[10px] sm:text-[11px] select-none z-10 border-t ${
           isParty
             ? "bg-white/85 backdrop-blur-md border-purple-200/70 text-purple-950 font-semibold shadow-sm"
-            : "bg-white/85 backdrop-blur-md border-emerald-100 text-emerald-900 font-semibold shadow-sm"
+            : "bg-white/85 backdrop-blur-md border-pink-100 text-pink-700 font-semibold shadow-sm"
         }`}>
-          <span className={`hidden sm:inline ${isParty ? "font-mono font-bold text-[#0094B4]" : "font-mono font-bold text-emerald-700"}`}>
+          <span className={`hidden sm:inline ${isParty ? "font-mono font-bold text-[#0094B4]" : "font-mono font-bold text-pink-600"}`}>
             {isParty ? partyConfig.hashtag : weddingConfig.hashtag}
           </span>
           <span className={`italic text-center truncate mx-auto px-2 max-w-[280px] sm:max-w-none ${
-            isParty ? "font-sans font-bold text-[#622599]" : "font-serif text-emerald-800 font-medium"
+            isParty ? "font-sans font-bold text-[#622599]" : "font-sans text-purple-700 font-medium"
           }`}>
             {isParty ? partyConfig.footerText : weddingConfig.footerText}
           </span>
-          <span className={`hidden sm:inline ${isParty ? "text-[#EF5000] font-black" : "text-emerald-700 font-bold"}`}>
-            {isParty ? (partyConfig.eventName || "RAIMUNA CABANG V BANJARNEGARA") : "Yodha Wedding Photobooth"}
+          <span className={`hidden sm:inline ${isParty ? "text-[#EF5000] font-black" : "text-sky-600 font-bold"}`}>
+            {isParty ? (partyConfig.eventName || "RAIMUNA CABANG V BANJARNEGARA") : "GREAS HEVELORA 42"}
           </span>
         </footer>
       )}
