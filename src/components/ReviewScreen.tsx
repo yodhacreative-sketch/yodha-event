@@ -23,6 +23,7 @@ interface ReviewScreenProps {
   selectedCameraId?: string;
   cameraRotation?: 0 | 90 | 180 | 270;
   onChangeCameraRotation?: (r: 0 | 90 | 180 | 270) => void;
+  onRetakeModeChange?: (isRetaking: boolean) => void;
 }
 
 export const ReviewScreen: React.FC<ReviewScreenProps> = ({
@@ -42,6 +43,7 @@ export const ReviewScreen: React.FC<ReviewScreenProps> = ({
   selectedCameraId,
   cameraRotation = 0,
   onChangeCameraRotation,
+  onRetakeModeChange,
 }) => {
   const isParty = themeMode === "party";
   const [activePhotoIdx, setActivePhotoIdx] = useState(0);
@@ -52,6 +54,10 @@ export const ReviewScreen: React.FC<ReviewScreenProps> = ({
   const [frameNaturalRatio, setFrameNaturalRatio] = useState<number | null>(null);
   const singleVideoRef = useRef<HTMLVideoElement | null>(null);
   const singleStreamRef = useRef<MediaStream | null>(null);
+
+  useEffect(() => {
+    onRetakeModeChange?.(retakeIdx !== null);
+  }, [retakeIdx, onRetakeModeChange]);
 
   // Measure custom overlay aspect ratio if present
   useEffect(() => {

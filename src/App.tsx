@@ -113,6 +113,7 @@ export const App: React.FC = () => {
   const [activeCustomDesign, setActiveCustomDesign] = useState<CustomHomeDesign>(getActiveCustomDesign);
   const [isAdminOpen, setIsAdminOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isRetaking, setIsRetaking] = useState(false);
   const isAdminOpenRef = React.useRef(isAdminOpen);
 
   useEffect(() => {
@@ -424,8 +425,8 @@ export const App: React.FC = () => {
         ? "bg-gradient-to-br from-[#FAF8FD] via-[#F4F9FD] to-[#FFF9F2] text-slate-800"
         : "bg-gradient-to-br from-[#FFF1F7] via-[#F8F6FF] to-[#ECFDF9] text-slate-800"
     }`}>
-      {/* Top Header (Hidden on shoot screen) */}
-      {currentScreen !== "shoot" && (
+      {/* Top Header (Hidden on shoot screen or single-photo retake) */}
+      {currentScreen !== "shoot" && !isRetaking && (
         <Header
           weddingConfig={weddingConfig}
           partyConfig={partyConfig}
@@ -526,7 +527,11 @@ export const App: React.FC = () => {
               setPhotos(updated);
             }}
             onRetakeAll={() => setCurrentScreen("shoot")}
-            onConfirm={() => setCurrentScreen("result")}
+            onConfirm={() => {
+              setIsRetaking(false);
+              setCurrentScreen("result");
+            }}
+            onRetakeModeChange={setIsRetaking}
             mirrorCamera={boothSettings.mirrorCamera}
             selectedCameraId={boothSettings.selectedCameraId}
             cameraRotation={boothSettings.cameraRotation || 0}
@@ -560,8 +565,8 @@ export const App: React.FC = () => {
       </main>
 
       {/* Footer subtle brand */}
-      {/* Footer Info (Hidden on shoot screen) */}
-      {currentScreen !== "shoot" && (
+      {/* Footer Info (Hidden on shoot screen or single-photo retake) */}
+      {currentScreen !== "shoot" && !isRetaking && (
         <footer className={`w-full py-2 px-3 sm:px-6 flex items-center justify-between text-[10px] sm:text-[11px] select-none z-10 border-t ${
           isParty
             ? "bg-white/85 backdrop-blur-md border-purple-200/70 text-purple-950 font-semibold shadow-sm"
