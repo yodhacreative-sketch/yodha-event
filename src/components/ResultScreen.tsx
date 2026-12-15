@@ -485,7 +485,7 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
                   <img
                     src={qrCodeDataUrl}
                     alt="QR Code Google Drive"
-                    className="w-40 h-40 sm:w-44 sm:h-44 object-contain"
+                    className="w-56 h-56 sm:w-64 sm:h-64 object-contain"
                   />
                 ) : (
                   <div className="w-40 h-40 flex items-center justify-center text-stone-400">
