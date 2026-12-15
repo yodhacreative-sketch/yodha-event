@@ -244,7 +244,7 @@ export const ReviewScreen: React.FC<ReviewScreenProps> = ({
 
         {/* Countdown Overlay */}
         {retakeCountdown !== null && (
-          <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px] flex flex-col items-center justify-center z-40 pointer-events-none">
+          <div className="absolute inset-0 flex flex-col items-center justify-center z-40 pointer-events-none">
             <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full border-4 border-emerald-400 bg-black/80 shadow-[0_0_60px_rgba(16,185,129,0.8)] flex items-center justify-center animate-[ping_1s_cubic-bezier(0,0,0.2,1)_infinite]">
               <span className="font-mono text-6xl sm:text-7xl font-extrabold text-emerald-300">
                 {retakeCountdown}
