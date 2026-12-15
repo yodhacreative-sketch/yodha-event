@@ -216,18 +216,6 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-
-    // Also download individual non-template (raw) photos
-    photos.forEach((rawPhoto, idx) => {
-      setTimeout(() => {
-        const rawLink = document.createElement("a");
-        rawLink.href = rawPhoto;
-        rawLink.download = `${eventNameSlug}-raw-${idx + 1}-${ts}.jpg`;
-        document.body.appendChild(rawLink);
-        rawLink.click();
-        document.body.removeChild(rawLink);
-      }, (idx + 1) * 200);
-    });
   };
 
   // 6. Direct Print with exact physical 4R dimensions (10x15 cm)
