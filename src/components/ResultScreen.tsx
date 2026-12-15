@@ -436,8 +436,8 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
 
         {/* Right: Google Drive QR Code, Upload Status, and Action Controls */}
         <div className="md:col-span-7 flex flex-col gap-4">
-          {/* Card: Google Drive Storage & QR Code */}
-          <div className={`${isParty ? "glass-party-card border border-purple-200/80 shadow-md" : "glass-gold-card border border-amber-400/30"} p-5 rounded-2xl flex flex-col items-center justify-center min-h-[220px]`}>
+          {/* Google Drive Storage & QR Code (No outer box) */}
+          <div className="flex flex-col items-center justify-center min-h-[200px]">
             {driveConfig.autoUpload && (uploadStatus === "uploading" || uploadStatus === "idle") ? (
               /* Loading State: Uploading to Google Drive (Clean, No Text) */
               <div className="flex flex-col items-center justify-center py-6 px-6 text-center gap-4">
