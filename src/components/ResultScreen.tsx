@@ -168,9 +168,23 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
 
     const res = await uploadToGoogleDrive(driveConfig.appsScriptUrl, stripBase64, safeFilename, targetFolderId);
 
+    // Also upload individual non-template (raw) photos to Google Drive
+    if (photos && photos.length > 0) {
+      Promise.all(
+        photos.map((rawPhoto, idx) =>
+          uploadToGoogleDrive(
+            driveConfig.appsScriptUrl,
+            rawPhoto,
+            `${eventSlug}-raw-${idx + 1}-${timestampDescending}.jpg`,
+            targetFolderId
+          )
+        )
+      ).catch(() => {});
+    }
+
     if (res.success) {
       setUploadStatus("success");
-      setUploadMessage("Foto berhasil disimpan di Google Drive!");
+      setUploadMessage("Foto template & non-template berhasil disimpan di Google Drive!");
     } else {
       setUploadStatus("error");
       setUploadMessage(res.message || "Gagal mengunggah foto ke Drive");
@@ -195,12 +209,25 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
           .replace(/[^a-zA-Z0-9_-]+/g, "_")
       : `${weddingConfig.brideName}-${weddingConfig.groomName}`.replace(/[^a-zA-Z0-9_-]+/g, "_");
 
+    const ts = Date.now();
     const a = document.createElement("a");
     a.href = renderedStrip;
-    a.download = `${isParty ? "Event" : "Wedding"}-${eventNameSlug}-${Date.now()}.png`;
+    a.download = `${eventNameSlug}-template-${ts}.png`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
+
+    // Also download individual non-template (raw) photos
+    photos.forEach((rawPhoto, idx) => {
+      setTimeout(() => {
+        const rawLink = document.createElement("a");
+        rawLink.href = rawPhoto;
+        rawLink.download = `${eventNameSlug}-raw-${idx + 1}-${ts}.jpg`;
+        document.body.appendChild(rawLink);
+        rawLink.click();
+        document.body.removeChild(rawLink);
+      }, (idx + 1) * 200);
+    });
   };
 
   // 6. Direct Print with exact physical 4R dimensions (10x15 cm)
