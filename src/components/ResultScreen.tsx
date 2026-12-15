@@ -410,7 +410,7 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
       {/* Screen Title */}
       <div className="text-center mb-2 sm:mb-4 shrink-0">
         <h2 className={isParty ? "text-2xl sm:text-4xl text-party-gradient font-black mt-0.5 tracking-tight" : "font-serif text-2xl sm:text-4xl text-gold-gradient font-normal mt-0.5"}>
-          {isParty ? `Hasil Foto ${partyConfig?.title || "RAICAB BANJAR V"}` : "Hasil Foto Pernikahan"}
+          {isParty ? `Hasil Foto ${partyConfig?.title || "RAICAB BANJAR V"}` : "Hasil Foto"}
         </h2>
       </div>
 
