@@ -549,6 +549,23 @@ export const DEFAULT_FRAME_SLOTS: FrameSlot[] = [
       { id: "box_6", x: 51.46, y: 59.26, w: 45.37, h: 25.22 },
     ],
   },
+  {
+    id: "frame_sekola_4",
+    name: "Retro Kolase 3 (10x15 Double Strip 3x2)",
+    layoutId: "3x2",
+    presetThemeId: "minimal_ivory",
+    customImage: "/frames/sekola/Frame_Sekola_4.png",
+    previewImage: "/frames/sekola/Frame_Sekola_4.png",
+    enabled: true,
+    photoBoxes: [
+      { id: "box_1", x: 3.25, y: 10.03, w: 44.24, h: 21.91 },
+      { id: "box_2", x: 52.78, y: 10.03, w: 43.83, h: 21.91 },
+      { id: "box_3", x: 3.25, y: 34.42, w: 44.24, h: 20.78 },
+      { id: "box_4", x: 52.78, y: 34.42, w: 43.83, h: 20.78 },
+      { id: "box_5", x: 3.25, y: 57.72, w: 44.24, h: 20.78 },
+      { id: "box_6", x: 52.78, y: 57.72, w: 43.83, h: 20.78 },
+    ],
+  },
 ];
 
 export const DEFAULT_PARTY_FRAME_SLOTS: FrameSlot[] = [
