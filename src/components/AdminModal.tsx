@@ -1137,51 +1137,6 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                     ? "bg-stone-900/70 border border-pink-500/30"
                     : "bg-stone-900/60 border border-amber-400/25"
                 }`}>
-                  {/* Theme Frame Switcher Sub-Tabs */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 bg-stone-950/80 rounded-xl border border-white/10">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-xs text-stone-300 font-semibold">Pilih Koleksi Bingkai:</span>
-                      <div className="flex items-center gap-1.5 p-1 bg-stone-900 rounded-lg border border-white/10">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setSelectedFrameThemeMode("wedding");
-                            setActiveLayoutFilter("all");
-                          }}
-                          className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
-                            !isPartyFrames
-                              ? "bg-amber-400 text-stone-950 shadow-md font-bold"
-                              : "text-stone-400 hover:text-stone-200"
-                          }`}
-                        >
-                          <Heart size={13} />
-                          <span>💍 Bingkai Wedding ({slotsWeddingForm.length})</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setSelectedFrameThemeMode("party");
-                            setActiveLayoutFilter("all");
-                          }}
-                          className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
-                            isPartyFrames
-                              ? "bg-gradient-to-r from-purple-700 via-pink-600 to-amber-500 text-white shadow-md font-bold"
-                              : "text-stone-400 hover:text-stone-200"
-                          }`}
-                        >
-                          <PartyPopper size={13} />
-                          <span>🏕️ Bingkai RAICAB BANJAR ({slotsPartyForm.length})</span>
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="text-[11px] text-stone-400 flex items-center gap-1.5">
-                      <span>Sedang mengedit bingkai untuk:</span>
-                      <span className={`px-2 py-0.5 rounded-full font-bold ${isPartyFrames ? "bg-amber-400/20 text-amber-300 border border-amber-400/40" : "bg-amber-400/20 text-amber-300 border border-amber-400/40"}`}>
-                        {isPartyFrames ? "🏕️ RAICAB BANJAR V" : "💍 Wedding Elegan"}
-                      </span>
-                    </div>
-                  </div>
 
                   {/* Header with Title, Description, and + Tambah Bingkai Baru button */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
