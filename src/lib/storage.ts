@@ -27,18 +27,19 @@ import {
   loadFramesFromIndexedDB,
   saveFramesToIndexedDB,
 } from "./frameDB";
+import { getEventStorageKey } from "./eventContext";
 
 const KEYS = {
-  WEDDING: "yodha_wedding_config",
-  PARTY: "yodha_party_config",
-  DRIVE: "yodha_drive_config",
-  SETTINGS: "yodha_booth_settings",
-  TEMPLATES: "yodha_custom_templates",
-  HISTORY: "yodha_session_history",
-  SLOTS: "yodha_frame_slots",
-  PARTY_SLOTS: "yodha_party_frame_slots",
-  CUSTOM_DESIGNS: "yodha_custom_designs",
-  ACTIVE_DESIGN_ID: "yodha_active_design_id",
+  WEDDING: getEventStorageKey("yodha_wedding_config"),
+  PARTY: getEventStorageKey("yodha_party_config"),
+  DRIVE: getEventStorageKey("yodha_drive_config"),
+  SETTINGS: getEventStorageKey("yodha_booth_settings"),
+  TEMPLATES: getEventStorageKey("yodha_custom_templates"),
+  HISTORY: getEventStorageKey("yodha_session_history"),
+  SLOTS: getEventStorageKey("yodha_frame_slots"),
+  PARTY_SLOTS: getEventStorageKey("yodha_party_frame_slots"),
+  CUSTOM_DESIGNS: getEventStorageKey("yodha_custom_designs"),
+  ACTIVE_DESIGN_ID: getEventStorageKey("yodha_active_design_id"),
 };
 
 export interface ServerSharedConfig {

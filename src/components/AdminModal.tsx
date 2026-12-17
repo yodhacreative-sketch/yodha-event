@@ -22,7 +22,14 @@ import {
   Sparkles,
   Paintbrush,
   ExternalLink,
+  Link2,
 } from "lucide-react";
+import {
+  DEFAULT_EVENTS,
+  getActiveEventId,
+  getEventUrl,
+  switchToEvent,
+} from "../lib/eventContext";
 import {
   BoothSettings,
   DriveConfig,
@@ -760,6 +767,57 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                 Mode saat ini: <strong className={boothForm.themeMode === "party" ? "text-amber-300" : "text-amber-300"}>
                   {boothForm.themeMode === "party" ? "RAICAB BANJAR V (Pramuka)" : "Wedding Elegan"}
                 </strong>
+              </div>
+            </div>
+
+            {/* Multi-Event Link Switcher */}
+            <div className="mb-3 p-3 rounded-xl bg-stone-900/80 border border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div className="flex items-center gap-2 min-w-0">
+                <Link2 size={15} className="text-emerald-400 shrink-0" />
+                <div className="text-xs text-stone-200 truncate">
+                  <span className="text-stone-400">Link Event Aktif: </span>
+                  <strong className="text-emerald-300 font-mono">
+                    {getActiveEventId() === "default" ? "Event 1 (Utama)" : getActiveEventId()}
+                  </strong>
+                  <span className="hidden md:inline text-[11px] text-stone-400 ml-2">
+                    • Frame & pengaturan terpisah per link
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-1.5 flex-wrap">
+                {DEFAULT_EVENTS.map((ev) => {
+                  const isCurrent = getActiveEventId() === ev.id;
+                  return (
+                    <button
+                      key={ev.id}
+                      type="button"
+                      onClick={() => {
+                        if (!isCurrent) switchToEvent(ev.id);
+                      }}
+                      className={`px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
+                        isCurrent
+                          ? "bg-emerald-500 text-stone-950 shadow"
+                          : "bg-white/10 hover:bg-white/20 text-stone-200"
+                      }`}
+                    >
+                      {ev.label}
+                    </button>
+                  );
+                })}
+                <button
+                  type="button"
+                  onClick={() => {
+                    const url = getEventUrl(getActiveEventId() === "default" ? "event-2" : "default");
+                    navigator.clipboard.writeText(url);
+                    showToast("✓ Link event lain berhasil disalin!");
+                  }}
+                  className="px-2.5 py-1.5 rounded-lg text-[11px] bg-white/10 hover:bg-white/20 text-emerald-300 flex items-center gap-1 cursor-pointer"
+                  title="Salin link event lainnya untuk dibuka di perangkat lain"
+                >
+                  <Copy size={12} />
+                  <span>Salin Link {getActiveEventId() === "default" ? "Event 2" : "Event 1"}</span>
+                </button>
               </div>
             </div>
 
