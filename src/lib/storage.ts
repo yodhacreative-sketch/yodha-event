@@ -27,7 +27,7 @@ import {
   loadFramesFromIndexedDB,
   saveFramesToIndexedDB,
 } from "./frameDB";
-import { getEventStorageKey } from "./eventContext";
+import { getActiveEventId, getEventStorageKey } from "./eventContext";
 
 const KEYS = {
   WEDDING: getEventStorageKey("yodha_wedding_config"),
@@ -557,28 +557,32 @@ export function savePartyConfig(config: PartyConfig): void {
 }
 
 export function loadDriveConfig(): DriveConfig {
+  const isSecondaryEvent = getActiveEventId() !== "default";
+  const fallbackConfig: DriveConfig = isSecondaryEvent
+    ? { ...DEFAULT_DRIVE_CONFIG, driveFolderUrl: "" }
+    : DEFAULT_DRIVE_CONFIG;
+
   try {
     const raw = localStorage.getItem(KEYS.DRIVE);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (
-        !parsed.driveFolderUrl ||
         !parsed.appsScriptUrl ||
         parsed.appsScriptUrl.includes("AKfycbz8FiHwttKR7_j_MZa") ||
         parsed.appsScriptUrl.includes("AKfycbwjEdDj58epC0wLH3p") ||
-        parsed.driveFolderUrl.includes("1AP-Qy0NhrwDyZn5EuA6zOY5uSzyT4bmV")
+        (!isSecondaryEvent && (!parsed.driveFolderUrl || parsed.driveFolderUrl.includes("1AP-Qy0NhrwDyZn5EuA6zOY5uSzyT4bmV")))
       ) {
         try {
-          localStorage.setItem(KEYS.DRIVE, JSON.stringify(DEFAULT_DRIVE_CONFIG));
+          localStorage.setItem(KEYS.DRIVE, JSON.stringify(fallbackConfig));
         } catch (_) {}
-        return DEFAULT_DRIVE_CONFIG;
+        return fallbackConfig;
       }
-      return { ...DEFAULT_DRIVE_CONFIG, ...parsed };
+      return { ...fallbackConfig, ...parsed };
     }
   } catch (e) {
     console.warn("Failed to load drive config:", e);
   }
-  return DEFAULT_DRIVE_CONFIG;
+  return fallbackConfig;
 }
 
 export function saveDriveConfig(config: DriveConfig): void {
