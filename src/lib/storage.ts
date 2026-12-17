@@ -278,15 +278,20 @@ export async function syncFromServer(): Promise<ServerSharedConfig | null> {
 }
 
 export function loadFrameSlots(): FrameSlot[] {
+  const isDefaultEvent = getActiveEventId() === "default";
   if (cachedMemorySlots && cachedMemorySlots.length > 0) {
     if (
-      cachedMemorySlots.length !== DEFAULT_FRAME_SLOTS.length ||
-      cachedMemorySlots.some((s) => !DEFAULT_FRAME_SLOTS.some((d) => d.id === s.id))
+      isDefaultEvent &&
+      (cachedMemorySlots.length !== DEFAULT_FRAME_SLOTS.length ||
+        cachedMemorySlots.some((s) => !DEFAULT_FRAME_SLOTS.some((d) => d.id === s.id)))
     ) {
       cachedMemorySlots = DEFAULT_FRAME_SLOTS;
       try {
         localStorage.setItem(KEYS.SLOTS, JSON.stringify(DEFAULT_FRAME_SLOTS));
       } catch (_) {}
+    }
+    if (!isDefaultEvent) {
+      return cachedMemorySlots.filter((s) => !s.id.startsWith("frame_sekola_"));
     }
     return cachedMemorySlots;
   }
