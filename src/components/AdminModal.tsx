@@ -649,19 +649,19 @@ export const AdminModal: React.FC<AdminModalProps> = ({
         </div>
       )}
 
-      <div className="w-full h-full rounded-2xl glass-gold-card border-2 border-amber-400/50 p-4 sm:p-6 flex flex-col shadow-[0_20px_60px_rgba(0,0,0,0.95)] overflow-hidden">
+      <div className="w-full h-full rounded-2xl bg-stone-950/95 backdrop-blur-xl text-stone-100 border-2 border-pink-400/40 p-4 sm:p-6 flex flex-col shadow-[0_20px_60px_rgba(0,0,0,0.95)] overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-amber-400/20">
+        <div className="flex items-center justify-between pb-4 border-b border-pink-400/20">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-400/50 flex items-center justify-center text-amber-300">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-pink-500/25 to-sky-500/25 border border-pink-400/50 flex items-center justify-center text-pink-300">
               <SettingsIcon size={20} />
             </div>
             <div>
-              <h3 className="font-serif text-xl text-gold-gradient font-medium">
+              <h3 className="font-sans text-xl font-bold bg-gradient-to-r from-pink-300 via-purple-300 to-sky-300 bg-clip-text text-transparent">
                 Panel Pengaturan Photobooth
               </h3>
               <p className="text-xs text-stone-400">
-                Konfigurasi Acara Pernikahan, 3 Desain Bingkai, Google Drive & Hardware
+                Konfigurasi Event, Desain Bingkai, Google Drive & Hardware
               </p>
             </div>
           </div>
