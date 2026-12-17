@@ -580,8 +580,15 @@ export const App: React.FC = () => {
           }`}>
             {isParty ? partyConfig.footerText : weddingConfig.footerText}
           </span>
-          <span className={`hidden sm:inline ${isParty ? "text-[#EF5000] font-black" : "text-sky-600 font-bold"}`}>
-            {isParty ? (partyConfig.eventName || "RAIMUNA CABANG V BANJARNEGARA") : "GREAS HEVELORA 42"}
+          <span
+            className={`hidden sm:inline font-bold ${isParty ? "text-[#EF5000] font-black" : ""}`}
+            style={!isParty ? { color: weddingConfig.accentColor || "#EC4899" } : undefined}
+          >
+            {isParty
+              ? partyConfig.eventName || "RAIMUNA CABANG V BANJARNEGARA"
+              : weddingConfig.groomName && weddingConfig.groomName !== "-"
+              ? `${weddingConfig.brideName} ${weddingConfig.groomName}`
+              : weddingConfig.brideName}
           </span>
         </footer>
       )}
