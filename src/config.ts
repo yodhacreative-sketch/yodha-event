@@ -501,8 +501,8 @@ export const DEFAULT_FRAME_SLOTS: FrameSlot[] = [
     name: "Retro Kolase 1 (10x15 Double Strip 4x2)",
     layoutId: "3x2",
     presetThemeId: "minimal_ivory",
-    customImage: "/frames/sekola/Frame_Sekola_1.png",
-    previewImage: "/frames/sekola/Frame_Sekola_1.png",
+    customImage: "/frames/event/Frame_Sekola_1.png",
+    previewImage: "/frames/event/Frame_Sekola_1.png",
     enabled: true,
     photoBoxes: [
       { id: "box_1", x: 5.54, y: 7.8, w: 38.24, h: 16.34 },
@@ -520,8 +520,8 @@ export const DEFAULT_FRAME_SLOTS: FrameSlot[] = [
     name: "Retro Kolase 2 (10x15 Double Strip 3x2)",
     layoutId: "3x2",
     presetThemeId: "minimal_ivory",
-    customImage: "/frames/sekola/Frame_Sekola_2.png",
-    previewImage: "/frames/sekola/Frame_Sekola_2.png",
+    customImage: "/frames/event/Frame_Sekola_2.png",
+    previewImage: "/frames/event/Frame_Sekola_2.png",
     enabled: true,
     photoBoxes: [
       { id: "box_1", x: 6.53, y: 9.44, w: 36.95, h: 15.76 },
@@ -537,8 +537,8 @@ export const DEFAULT_FRAME_SLOTS: FrameSlot[] = [
     name: "Wonwoo Portrait (10x15 Double Strip 3x2)",
     layoutId: "3x2",
     presetThemeId: "minimal_ivory",
-    customImage: "/frames/sekola/Frame_Sekola_3.png",
-    previewImage: "/frames/sekola/Frame_Sekola_3.png",
+    customImage: "/frames/event/Frame_Sekola_3.png",
+    previewImage: "/frames/event/Frame_Sekola_3.png",
     enabled: true,
     photoBoxes: [
       { id: "box_1", x: 4.5, y: 5.64, w: 43.92, h: 24.51 },
@@ -554,8 +554,8 @@ export const DEFAULT_FRAME_SLOTS: FrameSlot[] = [
     name: "Retro Kolase 3 (10x15 Double Strip 3x2)",
     layoutId: "3x2",
     presetThemeId: "minimal_ivory",
-    customImage: "/frames/sekola/Frame_Sekola_4.png",
-    previewImage: "/frames/sekola/Frame_Sekola_4.png",
+    customImage: "/frames/event/Frame_Sekola_4.png",
+    previewImage: "/frames/event/Frame_Sekola_4.png",
     enabled: true,
     photoBoxes: [
       { id: "box_1", x: 3.25, y: 10.03, w: 44.24, h: 21.91 },
