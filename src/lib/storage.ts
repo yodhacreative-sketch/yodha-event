@@ -299,6 +299,9 @@ export function loadFrameSlots(): FrameSlot[] {
     const raw = localStorage.getItem(KEYS.SLOTS);
     if (raw) {
       const parsed = JSON.parse(raw);
+      if (getActiveEventId() !== "default" && Array.isArray(parsed)) {
+        return parsed.filter((x: any) => !String(x?.id || "").startsWith("frame_sekola_"));
+      }
       if (Array.isArray(parsed) && parsed.length > 0) {
         if (
           parsed.length !== DEFAULT_FRAME_SLOTS.length ||
