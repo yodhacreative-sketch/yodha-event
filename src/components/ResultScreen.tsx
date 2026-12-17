@@ -63,8 +63,8 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
   autoResetDuration,
   defaultPrintCopies,
   autoPrint = false,
-  printMarginX = 5,
-  printMarginY = 3,
+  printMarginX = 0,
+  printMarginY = 0,
   onHome,
 }) => {
   const isParty = themeMode === "party";
