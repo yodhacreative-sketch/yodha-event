@@ -285,7 +285,7 @@ export function loadFrameSlots(): FrameSlot[] {
     if (
       isDefaultEvent &&
       (cachedMemorySlots.length !== DEFAULT_FRAME_SLOTS.length ||
-        cachedMemorySlots.some((s) => !DEFAULT_FRAME_SLOTS.some((d) => d.id === s.id)))
+        cachedMemorySlots.some((s) => !DEFAULT_FRAME_SLOTS.some((d) => d.id === s.id) || (s.customImage && s.customImage.includes("/frames/sekola/"))))
     ) {
       cachedMemorySlots = DEFAULT_FRAME_SLOTS;
       try {
@@ -352,7 +352,7 @@ export async function initFrameSlots(): Promise<FrameSlot[]> {
     if (idbResult && idbResult.slots && idbResult.slots.length > 0) {
       if (
         idbResult.slots.length !== eventDefaults.length ||
-        idbResult.slots.some((slot: any) => !eventDefaults.some((d) => d.id === slot.id))
+        idbResult.slots.some((slot: any) => !eventDefaults.some((d) => d.id === slot.id) || (slot.customImage && slot.customImage.includes("/frames/sekola/")))
       ) {
         cachedMemorySlots = eventDefaults;
         saveFramesToIndexedDB(eventDefaults, Date.now(), getEventStorageKey("current_frame_slots")).catch(() => {});
