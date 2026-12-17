@@ -86,6 +86,8 @@ export interface WeddingConfig {
   venueText: string;
   hashtag: string;
   footerText: string;
+  customLogoUrl?: string;
+  accentColor?: string;
 }
 
 export interface PartyConfig {

@@ -493,7 +493,41 @@ export function savePartyFrameSlots(slots: FrameSlot[], timestamp: number = Date
 // ---------------------------------------------------------------------------
 // LocalStorage helpers with fallback
 // ---------------------------------------------------------------------------
+export function getDefaultConfigForActiveEvent(): WeddingConfig {
+  const eventId = getActiveEventId();
+  if (eventId === "wedding") {
+    return {
+      brideName: "Yunita",
+      groomName: "Dafi",
+      weddingDate: "28 November 2026",
+      venueText: "The Wedding Celebration",
+      hashtag: "#YunitaDafiWedding",
+      footerText: "The Wedding of Yunita & Dafi • 28 November 2026",
+      customLogoUrl: "",
+      accentColor: "#047857",
+    };
+  }
+  if (eventId === "ruangguru" || eventId === "event-2") {
+    return {
+      brideName: "Ruangguru",
+      groomName: "Goes to SMAN 3 Cilacap",
+      weddingDate: "SMAN 3 CILACAP",
+      venueText: "RUANGGURU GOES TO",
+      hashtag: "#RuangguruGoesToSMAN3Cilacap",
+      footerText: "Ruangguru Goes to SMAN 3 Cilacap • Yodha Photobooth",
+      customLogoUrl: "/ruangguru-logo.png",
+      accentColor: "#16B1B8",
+    };
+  }
+  return {
+    ...DEFAULT_WEDDING_CONFIG,
+    customLogoUrl: "/greas-logo.png",
+    accentColor: "#EC4899",
+  };
+}
+
 export function loadWeddingConfig(): WeddingConfig {
+  const eventDefault = getDefaultConfigForActiveEvent();
   try {
     const raw = localStorage.getItem(KEYS.WEDDING);
     if (raw) {
@@ -504,15 +538,15 @@ export function loadWeddingConfig(): WeddingConfig {
         parsed.brideName === "Arkan" ||
         (parsed.footerText && (parsed.footerText.includes("Arkan") || parsed.footerText.includes("Isna")))
       ) {
-        localStorage.setItem(KEYS.WEDDING, JSON.stringify(DEFAULT_WEDDING_CONFIG));
-        return DEFAULT_WEDDING_CONFIG;
+        localStorage.setItem(KEYS.WEDDING, JSON.stringify(eventDefault));
+        return eventDefault;
       }
-      return { ...DEFAULT_WEDDING_CONFIG, ...parsed };
+      return { ...eventDefault, ...parsed };
     }
   } catch (e) {
     console.warn("Failed to load wedding config:", e);
   }
-  return DEFAULT_WEDDING_CONFIG;
+  return eventDefault;
 }
 
 export function saveWeddingConfig(config: WeddingConfig): void {

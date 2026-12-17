@@ -440,94 +440,84 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     );
   }
 
-  const isEvent2 = getActiveEventId() === "event-2";
+  const activeColor = weddingConfig.accentColor || "#EC4899";
+  const activeLogo = weddingConfig.customLogoUrl;
+  const displayTitle =
+    weddingConfig.groomName && weddingConfig.groomName !== "-"
+      ? `${weddingConfig.brideName} ${weddingConfig.groomName}`
+      : weddingConfig.brideName;
 
   // ----------------------------------------------------
-  // TEMA EVENT 2: RUANGGURU GOES TO SMAN 3 CILACAP
-  // ----------------------------------------------------
-  if (isEvent2) {
-    return (
-      <div className="flex-1 w-full flex flex-col items-center justify-center px-4 py-8 relative text-center">
-        {/* Background Decorative Rings in Ruangguru Teal */}
-        <div className="absolute w-[500px] h-[500px] rounded-full border border-[#16B1B8]/20 pointer-events-none animate-[pulse_6s_ease-in-out_infinite]" />
-        <div className="absolute w-[680px] h-[680px] rounded-full border border-cyan-500/15 pointer-events-none" />
-
-        {/* Subtitle Pill */}
-        <div className="flex items-center gap-3 mb-3">
-          <div className="w-12 h-[1px] bg-gradient-to-r from-transparent to-[#16B1B8]/60" />
-          <span className="px-5 py-1.5 rounded-full bg-white/95 border border-[#16B1B8]/40 text-[#0F8A90] font-sans text-xs tracking-[0.22em] uppercase shadow-xs font-bold">
-            RUANGGURU GOES TO
-          </span>
-          <div className="w-12 h-[1px] bg-gradient-to-l from-transparent to-[#16B1B8]/60" />
-        </div>
-
-        {/* Ruangguru Logo (above START) */}
-        <div className="relative mb-6 flex items-center justify-center">
-          <img
-            src="/ruangguru-logo.png"
-            alt="Ruangguru"
-            className="h-28 sm:h-36 md:h-40 w-auto object-contain drop-shadow-[0_10px_28px_rgba(22,177,184,0.25)] hover:scale-105 transition-transform duration-300"
-          />
-        </div>
-
-        {/* Start Button (Centered) */}
-        <button
-          onClick={handleStartClick}
-          className="mx-auto px-12 py-4 sm:px-16 sm:py-5 rounded-full border-2 border-white/80 bg-gradient-to-r from-[#16B1B8] via-[#1299A0] to-[#0E7490] hover:from-[#1AC8D0] hover:to-[#0891B2] text-white flex items-center justify-center gap-2.5 text-base sm:text-lg font-bold tracking-wider cursor-pointer shadow-[0_10px_35px_rgba(22,177,184,0.4)] transition-all hover:scale-105 active:scale-95"
-        >
-          <Sparkles size={20} className="text-cyan-100 animate-pulse" />
-          <span>START</span>
-        </button>
-
-        {/* School Pill */}
-        <div className="flex items-center justify-center mt-6">
-          <span className="px-5 py-1.5 rounded-full bg-white/95 border border-[#16B1B8]/30 text-[#0F8A90] font-sans text-xs sm:text-sm tracking-[0.2em] uppercase shadow-xs font-bold">
-            SMAN 3 CILACAP
-          </span>
-        </div>
-      </div>
-    );
-  }
-
-  // ----------------------------------------------------
-  // TEMA GREAS HEVELORA 42 (PASTEL PINK, LAVENDER, MINT & SKY)
+  // TEMA DINAMIS PER LINK (EVENT / WEDDING / RUANGGURU)
   // ----------------------------------------------------
   return (
     <div className="flex-1 w-full flex flex-col items-center justify-center px-4 py-8 relative text-center">
-      {/* Background Decorative Rings in Soft Pastel Pink & Sky */}
-      <div className="absolute w-[500px] h-[500px] rounded-full border border-pink-400/20 pointer-events-none animate-[pulse_6s_ease-in-out_infinite]" />
-      <div className="absolute w-[680px] h-[680px] rounded-full border border-sky-400/15 pointer-events-none" />
+      {/* Background Decorative Rings */}
+      <div
+        className="absolute w-[500px] h-[500px] rounded-full border pointer-events-none animate-[pulse_6s_ease-in-out_infinite]"
+        style={{ borderColor: `${activeColor}33` }}
+      />
+      <div
+        className="absolute w-[680px] h-[680px] rounded-full border pointer-events-none"
+        style={{ borderColor: `${activeColor}22` }}
+      />
 
       {/* Subtitle Pill */}
       <div className="flex items-center gap-3 mb-3">
-        <div className="w-12 h-[1px] bg-gradient-to-r from-transparent to-pink-400/60" />
-        <span className="px-5 py-1.5 rounded-full bg-white/95 border border-pink-300/60 text-pink-600 font-cinzel text-xs tracking-[0.25em] uppercase shadow-xs font-semibold">
+        <div
+          className="w-12 h-[1px]"
+          style={{ background: `linear-gradient(to right, transparent, ${activeColor}99)` }}
+        />
+        <span
+          className="px-5 py-1.5 rounded-full bg-white/95 border font-cinzel text-xs tracking-[0.25em] uppercase shadow-xs font-semibold"
+          style={{ borderColor: `${activeColor}55`, color: activeColor }}
+        >
           {weddingConfig.venueText || "PHOTOBOOTH EDITION"}
         </span>
-        <div className="w-12 h-[1px] bg-gradient-to-l from-transparent to-sky-400/60" />
-      </div>
-
-      {/* GREAS HEVELORA 42 Logo (above START) */}
-      <div className="relative mb-6 flex items-center justify-center">
-        <img
-          src="/greas-logo.png"
-          alt="GREAS HEVELORA 42"
-          className="h-32 sm:h-40 md:h-48 w-auto object-contain drop-shadow-[0_12px_32px_rgba(236,72,153,0.25)] hover:scale-105 transition-transform duration-300"
+        <div
+          className="w-12 h-[1px]"
+          style={{ background: `linear-gradient(to left, transparent, ${activeColor}99)` }}
         />
       </div>
+
+      {/* Custom Logo OR Title */}
+      {activeLogo ? (
+        <div className="relative mb-6 flex items-center justify-center">
+          <img
+            src={activeLogo}
+            alt={displayTitle}
+            className="h-32 sm:h-40 md:h-48 w-auto object-contain hover:scale-105 transition-transform duration-300"
+            style={{ filter: `drop-shadow(0 12px 28px ${activeColor}40)` }}
+          />
+        </div>
+      ) : (
+        <h1
+          className="font-script text-5xl sm:text-6xl md:text-7xl py-2 px-6 mb-5 drop-shadow-xs leading-tight overflow-visible"
+          style={{ color: activeColor }}
+        >
+          {displayTitle}
+        </h1>
+      )}
 
       {/* Start Button (Centered) */}
       <button
         onClick={handleStartClick}
-        className="mx-auto px-12 py-4 sm:px-16 sm:py-5 rounded-full border-2 border-white/80 bg-gradient-to-r from-pink-500 via-purple-500 to-sky-500 hover:from-pink-400 hover:via-purple-400 hover:to-sky-400 text-white flex items-center justify-center gap-2.5 text-base sm:text-lg font-bold tracking-wider cursor-pointer shadow-[0_10px_35px_rgba(236,72,153,0.4)] transition-all hover:scale-105 active:scale-95"
+        className="mx-auto px-12 py-4 sm:px-16 sm:py-5 rounded-full border-2 border-white/80 text-white flex items-center justify-center gap-2.5 text-base sm:text-lg font-bold tracking-wider cursor-pointer transition-all hover:scale-105 active:scale-95"
+        style={{
+          background: `linear-gradient(135deg, ${activeColor} 0%, ${activeColor}dd 100%)`,
+          boxShadow: `0 10px 35px ${activeColor}66`,
+        }}
       >
-        <Sparkles size={20} className="text-pink-100 animate-pulse" />
+        <Sparkles size={20} className="text-white/90 animate-pulse" />
         <span>START</span>
       </button>
 
-      {/* Date */}
+      {/* Date / Location Pill */}
       <div className="flex items-center justify-center mt-6">
-        <span className="px-5 py-1.5 rounded-full bg-white/95 border border-sky-200 text-sky-700 font-cinzel text-xs sm:text-sm tracking-[0.2em] uppercase shadow-xs font-semibold">
+        <span
+          className="px-5 py-1.5 rounded-full bg-white/95 border font-cinzel text-xs sm:text-sm tracking-[0.2em] uppercase shadow-xs font-semibold"
+          style={{ borderColor: `${activeColor}44`, color: activeColor }}
+        >
           {weddingConfig.weddingDate || "2026"}
         </span>
       </div>

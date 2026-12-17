@@ -918,13 +918,85 @@ export const AdminModal: React.FC<AdminModalProps> = ({
 
             {/* Tab Contents Container */}
             <div className="flex-1 overflow-y-auto py-4 px-1">
-              {/* Tab 1: Wedding Config */}
+              {/* Tab 1: Tampilan, Logo, Warna & Teks Event */}
               {activeTab === "wedding" && (
                 <div className="space-y-4 max-w-2xl">
+                  {/* Logo & Warna Tema */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-3.5 rounded-xl bg-stone-900/70 border border-pink-400/20">
+                    <div>
+                      <label className="block text-xs font-medium text-pink-200 mb-1.5">
+                        Logo Acara (Custom)
+                      </label>
+                      <div className="flex items-center gap-2.5">
+                        {weddingForm.customLogoUrl ? (
+                          <div className="h-10 px-2 rounded-lg bg-white flex items-center justify-center border border-white/20 shrink-0">
+                            <img src={weddingForm.customLogoUrl} alt="Logo" className="h-7 object-contain" />
+                          </div>
+                        ) : (
+                          <div className="h-10 w-10 rounded-lg bg-stone-800 border border-stone-700 flex items-center justify-center text-stone-400 text-[10px] shrink-0">
+                            No Logo
+                          </div>
+                        )}
+                        <label className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs cursor-pointer transition-all">
+                          <span>Upload Logo</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              if (!file) return;
+                              const reader = new FileReader();
+                              reader.onload = () => {
+                                setWeddingForm({ ...weddingForm, customLogoUrl: reader.result as string });
+                              };
+                              reader.readAsDataURL(file);
+                            }}
+                          />
+                        </label>
+                        {weddingForm.customLogoUrl && (
+                          <button
+                            type="button"
+                            onClick={() => setWeddingForm({ ...weddingForm, customLogoUrl: "" })}
+                            className="px-2 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs cursor-pointer"
+                            title="Hapus Logo (Pakai Teks)"
+                          >
+                            <Trash2 size={13} />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-medium text-pink-200 mb-1.5">
+                        Warna Tema Utama
+                      </label>
+                      <div className="flex items-center gap-2.5">
+                        <input
+                          type="color"
+                          value={weddingForm.accentColor || "#EC4899"}
+                          onChange={(e) =>
+                            setWeddingForm({ ...weddingForm, accentColor: e.target.value })
+                          }
+                          className="w-10 h-10 rounded-lg cursor-pointer bg-transparent border-0 p-0"
+                        />
+                        <input
+                          type="text"
+                          value={weddingForm.accentColor || "#EC4899"}
+                          onChange={(e) =>
+                            setWeddingForm({ ...weddingForm, accentColor: e.target.value })
+                          }
+                          className="flex-1 px-3 py-2 rounded-lg bg-stone-900 border border-pink-400/30 text-white text-xs font-mono"
+                          placeholder="#EC4899"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
                   <div className="grid grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-medium text-amber-200 mb-1">
-                        Nama Pengantin Wanita (Bride)
+                        Nama Utama / Baris 1
                       </label>
                       <input
                         type="text"
@@ -937,7 +1009,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                     </div>
                     <div>
                       <label className="block text-xs font-medium text-amber-200 mb-1">
-                        Nama Pengantin Pria (Groom)
+                        Nama Tambahan / Baris 2
                       </label>
                       <input
                         type="text"
@@ -948,6 +1020,21 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                         className="w-full px-3 py-2 rounded-lg bg-stone-900 border border-amber-400/30 text-white text-sm"
                       />
                     </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-amber-200 mb-1">
+                      Subjudul Atas (Pill)
+                    </label>
+                    <input
+                      type="text"
+                      value={weddingForm.venueText}
+                      onChange={(e) =>
+                        setWeddingForm({ ...weddingForm, venueText: e.target.value })
+                      }
+                      className="w-full px-3 py-2 rounded-lg bg-stone-900 border border-amber-400/30 text-white text-sm"
+                      placeholder="PHOTOBOOTH EDITION"
+                    />
                   </div>
 
                   <div>

@@ -4,8 +4,9 @@ export interface EventProfile {
 }
 
 export const DEFAULT_EVENTS: EventProfile[] = [
-  { id: "default", label: "Event 1 (Utama)" },
-  { id: "event-2", label: "Event 2" },
+  { id: "default", label: "1. Event" },
+  { id: "wedding", label: "2. Wedding" },
+  { id: "ruangguru", label: "3. Ruangguru" },
 ];
 
 /**
