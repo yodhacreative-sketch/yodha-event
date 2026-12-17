@@ -1187,19 +1187,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                         <span>{isPullingDrive ? "Mengambil..." : "📥 Ambil dari Drive"}</span>
                       </button>
 
-                      <label
-                        title="Unggah file JSON cadangan dari laptop / perangkat lain agar bingkai sama persis"
-                        className="px-3.5 py-2.5 rounded-xl border border-amber-400/40 bg-stone-900/80 hover:bg-stone-800 text-amber-300 text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer"
-                      >
-                        <Upload size={14} />
-                        <span>Impor JSON</span>
-                        <input
-                          type="file"
-                          accept=".json"
-                          className="hidden"
-                          onChange={handleImportConfig}
-                        />
-                      </label>
+                      
 
                       {isPartyFrames && (
                         <button
