@@ -721,55 +721,6 @@ export const AdminModal: React.FC<AdminModalProps> = ({
         ) : (
           /* Authenticated Dashboard Tabs */
           <div className="flex-1 flex flex-col pt-3 overflow-hidden">
-            {/* Active Theme Mode Bar */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 mb-2 border-b border-amber-400/15">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs text-stone-300 font-semibold">Mode Photobooth:</span>
-                <div className="flex items-center gap-1.5 p-1 bg-stone-900/90 rounded-xl border border-amber-400/30">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const updated = { ...boothForm, themeMode: "wedding" as const };
-                      setBoothForm(updated);
-                      onSaveBoothSettings(updated);
-                      setSelectedFrameThemeMode("wedding");
-                      showToast("✓ Mode Photobooth diubah ke: Wedding Elegan");
-                    }}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
-                      boothForm.themeMode !== "party"
-                        ? "bg-amber-400 text-stone-950 shadow-md font-bold"
-                        : "text-stone-400 hover:text-stone-200"
-                    }`}
-                  >
-                    💍 Event / Wedding / Ruangguru
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const updated = { ...boothForm, themeMode: "party" as const };
-                      setBoothForm(updated);
-                      onSaveBoothSettings(updated);
-                      setSelectedFrameThemeMode("party");
-                      showToast("✓ Mode Photobooth diubah ke: RAICAB BANJAR V (Pramuka Banjarnegara)");
-                    }}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
-                      boothForm.themeMode === "party"
-                        ? "bg-gradient-to-r from-orange-600 via-amber-500 to-sky-500 text-white shadow-md font-bold"
-                        : "text-stone-400 hover:text-stone-200"
-                    }`}
-                  >
-                    🏕️ Mode Acara Lain
-                  </button>
-                </div>
-              </div>
-
-              <div className="text-[11px] text-stone-400">
-                Mode saat ini: <strong className={boothForm.themeMode === "party" ? "text-amber-300" : "text-amber-300"}>
-                  {boothForm.themeMode === "party" ? "Mode Acara Lain" : "Wedding Elegan"}
-                </strong>
-              </div>
-            </div>
-
             {/* Multi-Event Link Switcher */}
             <div className="mb-3 p-3 rounded-xl bg-stone-900/80 border border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
               <div className="flex items-center gap-2 min-w-0">
@@ -835,17 +786,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                 <span>Tampilan Event</span>
               </button>
 
-              <button
-                onClick={() => setActiveTab("party")}
-                className={`px-4 py-2 rounded-xl text-xs font-medium flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
-                  activeTab === "party"
-                    ? "bg-gradient-to-r from-orange-600 via-amber-500 to-sky-500 text-white font-semibold shadow-md"
-                    : "text-stone-300 hover:bg-white/5"
-                }`}
-              >
-                <PartyPopper size={14} className={activeTab === "party" ? "text-amber-300" : "text-amber-400"} />
-                <span>Acara RAICAB BANJAR</span>
-              </button>
+              
 
               <button
                 onClick={() => setActiveTab("templates")}
