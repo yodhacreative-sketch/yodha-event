@@ -60,7 +60,7 @@ export interface ServerSharedConfig {
 let cachedEndpoint: string | null = null;
 
 export const syncChannel = typeof window !== "undefined" && typeof BroadcastChannel !== "undefined"
-  ? new BroadcastChannel("yodha_sync_channel")
+  ? new BroadcastChannel(getEventStorageKey("yodha_sync_channel"))
   : null;
 
 function getStorageEndpoints(): string[] {

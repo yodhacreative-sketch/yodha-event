@@ -141,8 +141,8 @@ export const App: React.FC = () => {
     let mounted = true;
 
     const performSync = async () => {
-      // If admin panel is currently open, DO NOT poll or overwrite frames
-      if (isAdminOpenRef.current) return;
+      // If admin panel is currently open or we are on a secondary event link, DO NOT poll or overwrite
+      if (isAdminOpenRef.current || getActiveEventId() !== "default") return;
 
       // 1. Check cloud frames from Supabase first (if configured)
       try {
