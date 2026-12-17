@@ -4,6 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Yodha Photobooth</title>
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#ec4899" />
+    <link rel="icon" type="image/png" href="/icon-192.png" />
     <meta name="description" content="Aplikasi Photobooth Pernikahan Elegan & Ringan dengan Unggah Otomatis ke Google Drive." />
     
     <!-- PWA / Fullscreen Kiosk flags -->
@@ -22,5 +25,12 @@
   <body class="bg-[#0f1115] text-[#f4efe6] antialiased select-none overflow-x-hidden">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("/sw.js").catch(() => {});
+        });
+      }
+    </script>
   </body>
 </html>
