@@ -81,6 +81,7 @@ export const FrameStudioModal: React.FC<FrameStudioModalProps> = ({
   const [newLayout, setNewLayout] = useState<LayoutId>(initialLayoutId || "3x1");
   const [newPreset, setNewPreset] = useState(initialPreset || "auto");
   const [uploadError, setUploadError] = useState("");
+  const [isManualEditMode, setIsManualEditMode] = useState(false);
   const [rawBase64Img, setRawBase64Img] = useState(initialImage || "");
   const [activeCanvasData, setActiveCanvasData] = useState(initialImage || "");
   const [historyStack, setHistoryStack] = useState<string[]>([]);
@@ -988,7 +989,28 @@ export const FrameStudioModal: React.FC<FrameStudioModalProps> = ({
                 </div>
               </div>
 
+              {/* Toggle Edit Manual */}
+              <div className="flex items-center justify-between p-3 rounded-xl border border-amber-400/25 bg-stone-900/60">
+                <div className="text-xs text-stone-300">
+                  {isManualEditMode ? "Mode Edit Manual Aktif" : "Pratinjau Otomatis"}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsManualEditMode(!isManualEditMode)}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-all ${
+                    isManualEditMode
+                      ? "bg-amber-400 text-stone-950 shadow"
+                      : "bg-white/10 hover:bg-white/20 text-amber-300 border border-amber-400/30"
+                  }`}
+                >
+                  <Wand2 size={13} />
+                  <span>{isManualEditMode ? "Selesai Edit" : "Edit Manual"}</span>
+                </button>
+              </div>
+
               {/* ================= 1. ALAT PELUBANG & PENGHAPUS BACKGROUND ================= */}
+              {isManualEditMode && (
+              <>
               <div className="p-3.5 rounded-xl border border-amber-400/25 bg-stone-900/70 space-y-3 shadow-inner">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
@@ -1395,6 +1417,9 @@ export const FrameStudioModal: React.FC<FrameStudioModalProps> = ({
                   </div>
                 )}
               </div>
+
+              </>
+              )}
 
               {uploadError && (
                 <p className="text-xs text-rose-400 font-medium bg-rose-950/40 p-2.5 rounded-xl border border-rose-500/40">
