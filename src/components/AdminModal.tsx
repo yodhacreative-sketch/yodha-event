@@ -1138,71 +1138,9 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                     : "bg-stone-900/60 border border-amber-400/25"
                 }`}>
 
-                  {/* Header with Title, Description, and + Tambah Bingkai Baru button */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                      <h2 className={`text-xl sm:text-2xl font-serif font-medium tracking-wide ${
-                        isPartyFrames
-                          ? "bg-gradient-to-r from-amber-300 via-pink-400 to-cyan-300 bg-clip-text text-transparent"
-                          : "text-gold-gradient"
-                      }`}>
-                        {isPartyFrames ? "Manajemen Bingkai: RAICAB BANJAR V" : "Manajemen Bingkai: Wedding"}
-                      </h2>
-                      <p className="text-xs sm:text-sm text-stone-400 mt-1">
-                        {isPartyFrames
-                          ? "Kelola template bingkai resmi RAICAB BANJAR V (Raimuna Cabang Banjarnegara)."
-                          : "Kelola template frame untuk photobooth, atur layout lubang, atau tambahkan frame baru."}
-                      </p>
-                    </div>
-
+                  {/* Header with + Tambah Bingkai Baru button */}
+                  <div className="flex items-center justify-end">
                     <div className="flex items-center flex-wrap gap-2">
-                      <button
-                        type="button"
-                        onClick={handleExportConfig}
-                        title="Unduh seluruh data bingkai ke file JSON untuk dipindahkan ke laptop / tablet lain"
-                        className="px-3.5 py-2.5 rounded-xl border border-amber-400/40 bg-stone-900/80 hover:bg-stone-800 text-amber-300 text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer"
-                      >
-                        <Download size={14} />
-                        <span>Ekspor JSON (Sync)</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleSyncAllToDrive}
-                        disabled={isSyncingDrive}
-                        title="Upload semua frame aktif ke folder Google Drive"
-                        className="px-3.5 py-2.5 rounded-xl border border-emerald-400/40 bg-emerald-950/40 hover:bg-emerald-900/60 text-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer shadow-md disabled:opacity-50"
-                      >
-                        <CloudUpload size={14} className={isSyncingDrive ? "animate-bounce" : ""} />
-                        <span>{isSyncingDrive ? "Menyimpan ke Drive..." : "☁️ Backup ke Drive"}</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={handlePullFromDrive}
-                        disabled={isPullingDrive}
-                        title="Tarik template frame dari folder Google Drive"
-                        className="px-3.5 py-2.5 rounded-xl border border-sky-400/40 bg-sky-950/40 hover:bg-sky-900/60 text-sky-300 text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer shadow-md disabled:opacity-50"
-                      >
-                        <RefreshCw size={14} className={isPullingDrive ? "animate-spin" : ""} />
-                        <span>{isPullingDrive ? "Mengambil..." : "📥 Ambil dari Drive"}</span>
-                      </button>
-
-                      
-
-                      {isPartyFrames && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            updateActiveSlots(DEFAULT_PARTY_FRAME_SLOTS);
-                            showToast("✓ Berhasil menyetel Bingkai Resmi RAICAB BANJAR V!");
-                          }}
-                          title="Gunakan bingkai resmi Raimuna Cabang V Banjarnegara"
-                          className="px-3.5 py-2.5 rounded-xl border border-amber-500/50 bg-amber-950/50 hover:bg-amber-900/70 text-amber-200 text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer shadow-md"
-                        >
-                          <Sparkles size={14} className="text-amber-300 animate-pulse" />
-                          <span>⚡ Setel Bingkai Resmi RAICAB V</span>
-                        </button>
-                      )}
 
                       <button
                         type="button"
