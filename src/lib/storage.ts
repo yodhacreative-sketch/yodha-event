@@ -607,10 +607,20 @@ export function savePartyConfig(config: PartyConfig): void {
 }
 
 export function loadDriveConfig(): DriveConfig {
-  const isSecondaryEvent = getActiveEventId() !== "default";
-  const fallbackConfig: DriveConfig = isSecondaryEvent
-    ? { ...DEFAULT_DRIVE_CONFIG, driveFolderUrl: "" }
-    : DEFAULT_DRIVE_CONFIG;
+  const activeEventId = getActiveEventId();
+  const isSecondaryEvent = activeEventId !== "default";
+  const fallbackConfig: DriveConfig =
+    activeEventId === "wedding"
+      ? {
+          ...DEFAULT_DRIVE_CONFIG,
+          driveFolderUrl: "https://drive.google.com/drive/folders/1tOSu_ltHTYTyx08RlyvIBVTOAn7gXyhz",
+        }
+      : activeEventId === "ruangguru" || activeEventId === "event-2"
+      ? {
+          ...DEFAULT_DRIVE_CONFIG,
+          driveFolderUrl: "https://drive.google.com/drive/folders/1382Npfv_tlfpjlsgZRxjSg2LcBjhOdFh",
+        }
+      : DEFAULT_DRIVE_CONFIG;
 
   try {
     const raw = localStorage.getItem(KEYS.DRIVE);
