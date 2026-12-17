@@ -156,7 +156,7 @@ export const App: React.FC = () => {
             if (cloudTs >= localTs) {
               setLastLocalFrameUpdate(cloudTs);
               setCachedMemorySlots(cloud.weddingFrames);
-              saveFramesToIndexedDB(cloud.weddingFrames, cloudTs, "current_frame_slots").catch(() => {});
+              saveFramesToIndexedDB(cloud.weddingFrames, cloudTs, getEventStorageKey("current_frame_slots")).catch(() => {});
               setFrameSlots(cloud.weddingFrames);
               try {
                 localStorage.setItem("yodha_frame_slots", JSON.stringify(cloud.weddingFrames));
@@ -314,7 +314,7 @@ export const App: React.FC = () => {
           if (d.frameSlots && Array.isArray(d.frameSlots) && d.frameSlots.length > 0) {
             setLastLocalFrameUpdate(d.updatedAt);
             setCachedMemorySlots(d.frameSlots);
-            saveFramesToIndexedDB(d.frameSlots, d.updatedAt, "current_frame_slots").catch(() => {});
+            saveFramesToIndexedDB(d.frameSlots, d.updatedAt, getEventStorageKey("current_frame_slots")).catch(() => {});
             setFrameSlots(d.frameSlots);
           }
         }

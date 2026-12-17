@@ -193,7 +193,7 @@ export async function syncFromServer(): Promise<ServerSharedConfig | null> {
               if (serverUpdatedAt >= lastLocalFrameUpdate) {
                 lastLocalFrameUpdate = serverUpdatedAt;
                 cachedMemorySlots = data.frameSlots;
-                saveFramesToIndexedDB(data.frameSlots, serverUpdatedAt, "current_frame_slots").catch(() => {});
+                saveFramesToIndexedDB(data.frameSlots, serverUpdatedAt, getEventStorageKey("current_frame_slots")).catch(() => {});
                 try {
                   localStorage.setItem(KEYS.SLOTS, JSON.stringify(data.frameSlots));
                 } catch (_) {}
@@ -303,8 +303,8 @@ export function loadFrameSlots(): FrameSlot[] {
           try {
             localStorage.setItem(KEYS.SLOTS, JSON.stringify(DEFAULT_FRAME_SLOTS));
           } catch (_) {}
-          saveFramesToIndexedDB(DEFAULT_FRAME_SLOTS, Date.now(), "current_frame_slots").catch(() => {});
-          return DEFAULT_FRAME_SLOTS;
+          saveFramesToIndexedDB(DEFAULT_FRAME_SLOTS, Date.now(), getEventStorageKey("current_frame_slots")).catch(() => {});
+          return getActiveEventId() === "default" ? DEFAULT_FRAME_SLOTS : [];
         }
         cachedMemorySlots = parsed;
         return parsed;
@@ -314,7 +314,7 @@ export function loadFrameSlots(): FrameSlot[] {
     console.warn("Failed to load frame slots:", e);
   }
   cachedMemorySlots = DEFAULT_FRAME_SLOTS;
-  return DEFAULT_FRAME_SLOTS;
+  return getActiveEventId() === "default" ? DEFAULT_FRAME_SLOTS : [];
 }
 
 /**
@@ -330,11 +330,11 @@ export async function initFrameSlots(): Promise<FrameSlot[]> {
         idbResult.slots.some((s: any) => !DEFAULT_FRAME_SLOTS.some((d) => d.id === s.id))
       ) {
         cachedMemorySlots = DEFAULT_FRAME_SLOTS;
-        saveFramesToIndexedDB(DEFAULT_FRAME_SLOTS, Date.now(), "current_frame_slots").catch(() => {});
+        saveFramesToIndexedDB(DEFAULT_FRAME_SLOTS, Date.now(), getEventStorageKey("current_frame_slots")).catch(() => {});
         try {
           localStorage.setItem(KEYS.SLOTS, JSON.stringify(DEFAULT_FRAME_SLOTS));
         } catch (_) {}
-        return DEFAULT_FRAME_SLOTS;
+        return getActiveEventId() === "default" ? DEFAULT_FRAME_SLOTS : [];
       }
       if (idbResult.updatedAt) {
         lastLocalFrameUpdate = Math.max(lastLocalFrameUpdate, idbResult.updatedAt);
@@ -349,7 +349,7 @@ export async function initFrameSlots(): Promise<FrameSlot[]> {
   // Fallback to localStorage or defaults
   const localSlots = loadFrameSlots();
   cachedMemorySlots = localSlots;
-  saveFramesToIndexedDB(localSlots, Date.now(), "current_frame_slots").catch(() => {});
+  saveFramesToIndexedDB(localSlots, Date.now(), getEventStorageKey("current_frame_slots")).catch(() => {});
   return localSlots;
 }
 
@@ -358,7 +358,7 @@ export function saveFrameSlots(slots: FrameSlot[], timestamp: number = Date.now(
   cachedMemorySlots = slots;
 
   // 1. Always save to IndexedDB (safe from quota limits)
-  saveFramesToIndexedDB(slots, timestamp, "current_frame_slots").catch((err) => {
+  saveFramesToIndexedDB(slots, timestamp, getEventStorageKey("current_frame_slots")).catch((err) => {
     console.error("Failed to save frame slots to IndexedDB:", err);
   });
 
