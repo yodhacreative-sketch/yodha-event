@@ -298,19 +298,17 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
         }
         .page {
           width: 100% !important;
-          height: 100% !important;
+          height: 99.5vh !important;
           position: relative !important;
-          page-break-after: always !important;
-          break-after: page !important;
           display: block !important;
           margin: 0 !important;
           padding: 0 !important;
           background: white !important;
           overflow: hidden !important;
         }
-        .page:last-child {
-          page-break-after: avoid !important;
-          break-after: avoid !important;
+        .page:not(:last-child) {
+          page-break-after: always !important;
+          break-after: page !important;
         }
         .print-container {
           position: absolute !important;
