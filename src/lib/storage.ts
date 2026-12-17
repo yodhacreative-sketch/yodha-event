@@ -637,6 +637,12 @@ export function loadDriveConfig(): DriveConfig {
         } catch (_) {}
         return fallbackConfig;
       }
+      if (!parsed.driveFolderUrl && fallbackConfig.driveFolderUrl) {
+        parsed.driveFolderUrl = fallbackConfig.driveFolderUrl;
+        try {
+          localStorage.setItem(KEYS.DRIVE, JSON.stringify({ ...fallbackConfig, ...parsed }));
+        } catch (_) {}
+      }
       return { ...fallbackConfig, ...parsed };
     }
   } catch (e) {
