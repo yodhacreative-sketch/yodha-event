@@ -741,7 +741,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                         : "text-stone-400 hover:text-stone-200"
                     }`}
                   >
-                    💍 Wedding (Elegan & Emas)
+                    💍 Event / Wedding / Ruangguru
                   </button>
                   <button
                     type="button"
@@ -758,14 +758,14 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                         : "text-stone-400 hover:text-stone-200"
                     }`}
                   >
-                    🏕️ RAICAB BANJAR V (Pramuka)
+                    🏕️ Mode Acara Lain
                   </button>
                 </div>
               </div>
 
               <div className="text-[11px] text-stone-400">
                 Mode saat ini: <strong className={boothForm.themeMode === "party" ? "text-amber-300" : "text-amber-300"}>
-                  {boothForm.themeMode === "party" ? "RAICAB BANJAR V (Pramuka)" : "Wedding Elegan"}
+                  {boothForm.themeMode === "party" ? "Mode Acara Lain" : "Wedding Elegan"}
                 </strong>
               </div>
             </div>
@@ -832,7 +832,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                 }`}
               >
                 <Heart size={14} />
-                <span>Acara Wedding</span>
+                <span>Tampilan Event</span>
               </button>
 
               <button
@@ -1039,7 +1039,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
 
                   <div>
                     <label className="block text-xs font-medium text-amber-200 mb-1">
-                      Tanggal Pernikahan
+                      Tanggal / Lokasi
                     </label>
                     <input
                       type="text"
@@ -1054,7 +1054,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
 
                   <div>
                     <label className="block text-xs font-medium text-amber-200 mb-1">
-                      Hashtag Pernikahan
+                      Hashtag
                     </label>
                     <input
                       type="text"
@@ -1073,7 +1073,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                     className="btn-gold px-6 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 cursor-pointer mt-4"
                   >
                     <Save size={14} />
-                    <span>Simpan Pengaturan Pernikahan</span>
+                    <span>Simpan Pengaturan Event</span>
                   </button>
                 </div>
               )}
