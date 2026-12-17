@@ -36,12 +36,12 @@ export function getEventUrl(eventId: string): string {
 }
 
 /**
- * Switches the current device/tab to another event link and reloads state cleanly.
+ * Opens another event link in a new browser tab so the current event stays untouched.
  */
 export function switchToEvent(eventId: string): void {
   if (typeof window === "undefined") return;
   const targetUrl = getEventUrl(eventId);
-  window.location.href = targetUrl;
+  window.open(targetUrl, "_blank", "noopener,noreferrer");
 }
 
 /**
