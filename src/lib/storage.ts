@@ -15,7 +15,9 @@ import {
   DEFAULT_FRAME_SLOTS,
   DEFAULT_PARTY_CONFIG,
   DEFAULT_PARTY_FRAME_SLOTS,
+  DEFAULT_RUANGGURU_EVENT_SLOTS,
   DEFAULT_WEDDING_CONFIG,
+  DEFAULT_WEDDING_EVENT_SLOTS,
 } from "../config";
 import {
   pushFramesToCloud,
@@ -312,7 +314,11 @@ export function loadFrameSlots(): FrameSlot[] {
             localStorage.setItem(KEYS.SLOTS, JSON.stringify(DEFAULT_FRAME_SLOTS));
           } catch (_) {}
           saveFramesToIndexedDB(DEFAULT_FRAME_SLOTS, Date.now(), getEventStorageKey("current_frame_slots")).catch(() => {});
-          return getActiveEventId() === "default" ? DEFAULT_FRAME_SLOTS : [];
+          return getActiveEventId() === "wedding"
+    ? DEFAULT_WEDDING_EVENT_SLOTS
+    : getActiveEventId() === "ruangguru" || getActiveEventId() === "event-2"
+    ? DEFAULT_RUANGGURU_EVENT_SLOTS
+    : DEFAULT_FRAME_SLOTS;
         }
         cachedMemorySlots = parsed;
         return parsed;
@@ -322,7 +328,11 @@ export function loadFrameSlots(): FrameSlot[] {
     console.warn("Failed to load frame slots:", e);
   }
   cachedMemorySlots = DEFAULT_FRAME_SLOTS;
-  return getActiveEventId() === "default" ? DEFAULT_FRAME_SLOTS : [];
+  return getActiveEventId() === "wedding"
+    ? DEFAULT_WEDDING_EVENT_SLOTS
+    : getActiveEventId() === "ruangguru" || getActiveEventId() === "event-2"
+    ? DEFAULT_RUANGGURU_EVENT_SLOTS
+    : DEFAULT_FRAME_SLOTS;
 }
 
 /**
@@ -342,7 +352,11 @@ export async function initFrameSlots(): Promise<FrameSlot[]> {
         try {
           localStorage.setItem(KEYS.SLOTS, JSON.stringify(DEFAULT_FRAME_SLOTS));
         } catch (_) {}
-        return getActiveEventId() === "default" ? DEFAULT_FRAME_SLOTS : [];
+        return getActiveEventId() === "wedding"
+    ? DEFAULT_WEDDING_EVENT_SLOTS
+    : getActiveEventId() === "ruangguru" || getActiveEventId() === "event-2"
+    ? DEFAULT_RUANGGURU_EVENT_SLOTS
+    : DEFAULT_FRAME_SLOTS;
       }
       if (idbResult.updatedAt) {
         lastLocalFrameUpdate = Math.max(lastLocalFrameUpdate, idbResult.updatedAt);
