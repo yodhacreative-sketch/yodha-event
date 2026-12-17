@@ -557,8 +557,8 @@ export const App: React.FC = () => {
             autoResetDuration={boothSettings.autoResetDuration}
             defaultPrintCopies={boothSettings.defaultPrintCopies}
             autoPrint={boothSettings.autoPrint ?? false}
-            printMarginX={boothSettings.printMarginX ?? 5}
-            printMarginY={boothSettings.printMarginY ?? 3}
+            printMarginX={boothSettings.printMarginX ?? 0}
+            printMarginY={boothSettings.printMarginY ?? 0}
             onHome={resetToHome}
           />
         )}

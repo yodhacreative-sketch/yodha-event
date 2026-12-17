@@ -49,8 +49,8 @@ export const DEFAULT_BOOTH_SETTINGS: BoothSettings = {
   autoPrint: false,
   screenRotation: 0,
   cameraRotation: 0,
-  printMarginX: 5, // mm (jarak aman kanan-kiri kertas print)
-  printMarginY: 3, // mm (jarak aman atas-bawah kertas print)
+  printMarginX: 0, // mm (full frame borderless)
+  printMarginY: 0, // mm (full frame borderless)
 };
 
 export const DEFAULT_CUSTOM_DESIGNS: CustomHomeDesign[] = [
