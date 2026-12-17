@@ -175,25 +175,7 @@ export const Header: React.FC<HeaderProps> = ({
         >
           {soundEnabled ? (
             <Volume2 size={16} className={isParty ? "text-[#622599]" : undefined} />
-          ) : getActiveEventId() === "event-2" ? (
-          <>
-            <div className="h-8 sm:h-9 px-2 rounded-lg bg-white flex items-center justify-center shadow-sm shrink-0 border border-[#16B1B8]/30">
-              <img
-                src="/ruangguru-logo.png"
-                alt="Ruangguru"
-                className="h-5 sm:h-6 object-contain"
-              />
-            </div>
-            <div className="flex flex-col min-w-0">
-              <span className="font-extrabold tracking-[0.16em] text-[9px] sm:text-[11px] text-[#16B1B8] uppercase truncate">
-                YODHA PHOTOBOOTH
-              </span>
-              <span className="font-sans font-black text-sm sm:text-base text-slate-800 leading-tight truncate max-w-[140px] sm:max-w-[280px] md:max-w-none">
-                Ruangguru Goes to SMAN 3 Cilacap
-              </span>
-            </div>
-          </>
-        ) : (
+          ) : (
             <VolumeX size={16} className={isParty ? "text-slate-400" : "text-stone-500"} />
           )}
         </button>
@@ -213,25 +195,7 @@ export const Header: React.FC<HeaderProps> = ({
         >
           {isFullscreen ? (
             <Minimize2 size={16} className={isParty ? "text-[#622599]" : undefined} />
-          ) : getActiveEventId() === "event-2" ? (
-          <>
-            <div className="h-8 sm:h-9 px-2 rounded-lg bg-white flex items-center justify-center shadow-sm shrink-0 border border-[#16B1B8]/30">
-              <img
-                src="/ruangguru-logo.png"
-                alt="Ruangguru"
-                className="h-5 sm:h-6 object-contain"
-              />
-            </div>
-            <div className="flex flex-col min-w-0">
-              <span className="font-extrabold tracking-[0.16em] text-[9px] sm:text-[11px] text-[#16B1B8] uppercase truncate">
-                YODHA PHOTOBOOTH
-              </span>
-              <span className="font-sans font-black text-sm sm:text-base text-slate-800 leading-tight truncate max-w-[140px] sm:max-w-[280px] md:max-w-none">
-                Ruangguru Goes to SMAN 3 Cilacap
-              </span>
-            </div>
-          </>
-        ) : (
+          ) : (
             <Maximize2 size={16} className={isParty ? "text-[#622599]" : undefined} />
           )}
         </button>
