@@ -65,7 +65,11 @@ const SelectableFrameCard: React.FC<{
           onSelect();
         }
       }}
-      className={`relative h-[50vh] sm:h-[53vh] md:h-[56vh] lg:h-[58vh] max-h-[600px] shrink-0 rounded-2xl cursor-pointer transition-all duration-300 select-none flex flex-col items-center justify-center p-0 overflow-hidden ${
+      className={`relative ${
+        totalCount > 4
+          ? "h-[24vh] sm:h-[26vh] md:h-[28vh] lg:h-[29vh] max-h-[280px]"
+          : "h-[50vh] sm:h-[53vh] md:h-[56vh] lg:h-[58vh] max-h-[600px]"
+      } shrink-0 rounded-2xl cursor-pointer transition-all duration-300 select-none flex flex-col items-center justify-center p-0 overflow-hidden ${
         isSelected
           ? isParty
             ? "ring-4 ring-[#EF5000] shadow-[0_10px_35px_rgba(98,37,153,0.45)] scale-[1.03] z-20"
@@ -208,8 +212,14 @@ export const FrameScreen: React.FC<FrameScreenProps> = ({
         </h2>
       </div>
 
-      {/* Frame Slots: Clean flex row centered */}
-      <div className="flex flex-nowrap items-center justify-center gap-3 sm:gap-4 md:gap-5 flex-1 min-h-0 mx-auto w-full my-auto py-3 px-3 overflow-x-auto overflow-y-hidden scrollbar-none">
+      {/* Frame Slots: 1 row when <= 4, 2 rows grid when > 4 (no scroll) */}
+      <div
+        className={
+          displaySlots.length > 4
+            ? "grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 place-items-center flex-1 min-h-0 mx-auto w-fit my-auto py-2 px-3 overflow-hidden"
+            : "flex flex-nowrap items-center justify-center gap-3 sm:gap-4 md:gap-5 flex-1 min-h-0 mx-auto w-full my-auto py-3 px-3 overflow-x-auto overflow-y-hidden scrollbar-none"
+        }
+      >
         {displaySlots.map((slot, index) => (
           <SelectableFrameCard
             key={slot.id}
