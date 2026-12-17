@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { Camera, Heart, Sparkles, PartyPopper, ArrowRight } from "lucide-react";
 import { CustomHomeDesign, PartyConfig, ThemeMode, WeddingConfig } from "../types";
 import { soundFx } from "../lib/audio";
+import { getActiveEventId } from "../lib/eventContext";
 
 interface HomeScreenProps {
   themeMode?: ThemeMode;
@@ -435,6 +436,55 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           <Camera size={26} className="text-white group-hover:scale-115 transition-transform drop-shadow" />
           <span>START</span>
         </button>
+      </div>
+    );
+  }
+
+  const isEvent2 = getActiveEventId() === "event-2";
+
+  // ----------------------------------------------------
+  // TEMA EVENT 2: RUANGGURU GOES TO SMAN 3 CILACAP
+  // ----------------------------------------------------
+  if (isEvent2) {
+    return (
+      <div className="flex-1 w-full flex flex-col items-center justify-center px-4 py-8 relative text-center">
+        {/* Background Decorative Rings in Ruangguru Teal */}
+        <div className="absolute w-[500px] h-[500px] rounded-full border border-[#16B1B8]/20 pointer-events-none animate-[pulse_6s_ease-in-out_infinite]" />
+        <div className="absolute w-[680px] h-[680px] rounded-full border border-cyan-500/15 pointer-events-none" />
+
+        {/* Subtitle Pill */}
+        <div className="flex items-center gap-3 mb-3">
+          <div className="w-12 h-[1px] bg-gradient-to-r from-transparent to-[#16B1B8]/60" />
+          <span className="px-5 py-1.5 rounded-full bg-white/95 border border-[#16B1B8]/40 text-[#0F8A90] font-sans text-xs tracking-[0.22em] uppercase shadow-xs font-bold">
+            RUANGGURU GOES TO
+          </span>
+          <div className="w-12 h-[1px] bg-gradient-to-l from-transparent to-[#16B1B8]/60" />
+        </div>
+
+        {/* Ruangguru Logo (above START) */}
+        <div className="relative mb-6 flex items-center justify-center">
+          <img
+            src="/ruangguru-logo.png"
+            alt="Ruangguru"
+            className="h-28 sm:h-36 md:h-40 w-auto object-contain drop-shadow-[0_10px_28px_rgba(22,177,184,0.25)] hover:scale-105 transition-transform duration-300"
+          />
+        </div>
+
+        {/* Start Button (Centered) */}
+        <button
+          onClick={handleStartClick}
+          className="mx-auto px-12 py-4 sm:px-16 sm:py-5 rounded-full border-2 border-white/80 bg-gradient-to-r from-[#16B1B8] via-[#1299A0] to-[#0E7490] hover:from-[#1AC8D0] hover:to-[#0891B2] text-white flex items-center justify-center gap-2.5 text-base sm:text-lg font-bold tracking-wider cursor-pointer shadow-[0_10px_35px_rgba(22,177,184,0.4)] transition-all hover:scale-105 active:scale-95"
+        >
+          <Sparkles size={20} className="text-cyan-100 animate-pulse" />
+          <span>START</span>
+        </button>
+
+        {/* School Pill */}
+        <div className="flex items-center justify-center mt-6">
+          <span className="px-5 py-1.5 rounded-full bg-white/95 border border-[#16B1B8]/30 text-[#0F8A90] font-sans text-xs sm:text-sm tracking-[0.2em] uppercase shadow-xs font-bold">
+            SMAN 3 CILACAP
+          </span>
+        </div>
       </div>
     );
   }
