@@ -47,6 +47,7 @@ import {
   getSessionHistory,
   clearSessionHistory,
 } from "../lib/storage";
+import { loadPrintRecap, updatePrintPrice, resetPrintRecap, PrintRecapData } from "../lib/storage";
 import {
   uploadToGoogleDrive,
   uploadFrameToGoogleDrive,
@@ -84,7 +85,7 @@ interface AdminModalProps {
   onOpenStudio?: () => void;
 }
 
-type TabType = "wedding" | "party" | "templates" | "cloud" | "drive" | "booth" | "history";
+type TabType = "wedding" | "party" | "templates" | "cloud" | "drive" | "booth" | "history" | "recap";
 
 const AdminFrameCardItem: React.FC<{
   slot: FrameSlot;
@@ -251,6 +252,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
 
   // Active Tab
   const [activeTab, setActiveTab] = useState<TabType>("wedding");
+  const [printRecap, setPrintRecap] = useState<PrintRecapData>(() => loadPrintRecap());
 
   // Form States
   const [weddingForm, setWeddingForm] = useState<WeddingConfig>(weddingConfig);
@@ -854,6 +856,21 @@ export const AdminModal: React.FC<AdminModalProps> = ({
               >
                 <History size={14} />
                 <span>Riwayat Sesi</span>
+              </button>
+
+              <button
+                onClick={() => {
+                  setPrintRecap(loadPrintRecap());
+                  setActiveTab("recap");
+                }}
+                className={`px-4 py-2 rounded-xl text-xs font-medium flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
+                  activeTab === "recap"
+                    ? "bg-emerald-500 text-stone-950 font-semibold shadow-md"
+                    : "text-stone-300 hover:bg-white/5"
+                }`}
+              >
+                <Printer size={14} />
+                <span>Recap ({printRecap.totalPrints})</span>
               </button>
             </div>
 

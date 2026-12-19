@@ -42,6 +42,7 @@ const KEYS = {
   PARTY_SLOTS: getEventStorageKey("yodha_party_frame_slots"),
   CUSTOM_DESIGNS: getEventStorageKey("yodha_custom_designs"),
   ACTIVE_DESIGN_ID: getEventStorageKey("yodha_active_design_id"),
+  PRINT_RECAP: getEventStorageKey("yodha_print_recap"),
 };
 
 export interface ServerSharedConfig {
@@ -884,4 +885,84 @@ export function setActiveCustomDesignId(id: string): void {
   } catch (e) {
     console.warn("Failed to set active custom design id:", e);
   }
+}
+
+
+// ==========================================
+// PRINT RECAP & REVENUE TRACKING (PER EVENT)
+// ==========================================
+export interface PrintRecapLog {
+  id: string;
+  timestamp: number;
+  copies: number;
+  amount: number;
+}
+
+export interface PrintRecapData {
+  totalPrints: number;
+  pricePerPrint: number;
+  logs: PrintRecapLog[];
+}
+
+export function loadPrintRecap(): PrintRecapData {
+  try {
+    const raw = localStorage.getItem(KEYS.PRINT_RECAP);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        totalPrints: Number(parsed.totalPrints) || 0,
+        pricePerPrint: Number(parsed.pricePerPrint) || 20000,
+        logs: Array.isArray(parsed.logs) ? parsed.logs : [],
+      };
+    }
+  } catch (_) {}
+  return { totalPrints: 0, pricePerPrint: 20000, logs: [] };
+}
+
+export function recordPrintSession(copies: number = 1): PrintRecapData {
+  const current = loadPrintRecap();
+  const safeCopies = Math.max(1, Number(copies) || 1);
+  const amount = safeCopies * current.pricePerPrint;
+  const updated: PrintRecapData = {
+    totalPrints: current.totalPrints + safeCopies,
+    pricePerPrint: current.pricePerPrint,
+    logs: [
+      {
+        id: `print_${Date.now()}`,
+        timestamp: Date.now(),
+        copies: safeCopies,
+        amount,
+      },
+      ...current.logs,
+    ].slice(0, 200),
+  };
+  try {
+    localStorage.setItem(KEYS.PRINT_RECAP, JSON.stringify(updated));
+  } catch (_) {}
+  return updated;
+}
+
+export function updatePrintPrice(price: number): PrintRecapData {
+  const current = loadPrintRecap();
+  const updated: PrintRecapData = {
+    ...current,
+    pricePerPrint: Math.max(0, Number(price) || 0),
+  };
+  try {
+    localStorage.setItem(KEYS.PRINT_RECAP, JSON.stringify(updated));
+  } catch (_) {}
+  return updated;
+}
+
+export function resetPrintRecap(): PrintRecapData {
+  const current = loadPrintRecap();
+  const reset: PrintRecapData = {
+    totalPrints: 0,
+    pricePerPrint: current.pricePerPrint,
+    logs: [],
+  };
+  try {
+    localStorage.setItem(KEYS.PRINT_RECAP, JSON.stringify(reset));
+  } catch (_) {}
+  return reset;
 }

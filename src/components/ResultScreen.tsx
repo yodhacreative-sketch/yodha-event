@@ -14,7 +14,7 @@ import { fireWeddingConfetti } from "../lib/confetti";
 import { DriveConfig, LayoutConfig, PartyConfig, PhotoBox, SavedSession, ThemeMode, WeddingConfig, WeddingFramePreset } from "../types";
 import { composeWeddingStrip, createDualStripCanvas } from "../lib/canvasComposer";
 import { generateDriveQRCode, uploadToGoogleDrive } from "../lib/googleDrive";
-import { saveSessionHistory } from "../lib/storage";
+import { recordPrintSession, saveSessionHistory } from "../lib/storage";
 import { soundFx } from "../lib/audio";
 
 interface ResultScreenProps {
@@ -346,6 +346,7 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
     // Wait for the images to decode and yield thread before printing
     const imgs = Array.from(printDiv.querySelectorAll("img"));
     if (imgs.length === 0) {
+      recordPrintSession(printCopies);
       window.print();
       cleanup();
     } else {
@@ -363,6 +364,7 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
           ).then(() => {
             // Give 500ms for browser to render
             setTimeout(() => {
+              recordPrintSession(printCopies);
               window.print();
               cleanup();
             }, 500);
