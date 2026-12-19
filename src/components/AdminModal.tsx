@@ -1781,6 +1781,19 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                     <button
                       type="button"
                       onClick={() => {
+                        const url = new URL(window.location.href);
+                        url.searchParams.set("recap", "1");
+                        navigator.clipboard.writeText(url.toString());
+                        showToast("✓ Link Recap Keuangan berhasil disalin!");
+                      }}
+                      className="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-semibold cursor-pointer flex items-center gap-1.5 self-start sm:self-end"
+                    >
+                      <Copy size={13} />
+                      <span>Salin Link Recap</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
                         if (window.confirm("Reset semua hitungan recap print menjadi 0?")) {
                           setPrintRecap(resetPrintRecap());
                           showToast("✓ Recap print berhasil di-reset!");

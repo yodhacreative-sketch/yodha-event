@@ -1,6 +1,7 @@
 import React, { useEffect, useState, lazy, Suspense } from "react";
 import { Header } from "./components/Header";
 import { HomeScreen } from "./components/HomeScreen";
+import { RecapPage } from "./components/RecapPage";
 import { FrameScreen } from "./components/FrameScreen";
 import { ShootScreen } from "./components/ShootScreen";
 import { ReviewScreen } from "./components/ReviewScreen";
@@ -418,6 +419,14 @@ export const App: React.FC = () => {
     setActiveSlotOverride(null);
     setCurrentScreen("home");
   };
+
+  const isRecapView =
+    typeof window !== "undefined" &&
+    new URLSearchParams(window.location.search).get("recap") === "1";
+
+  if (isRecapView) {
+    return <RecapPage />;
+  }
 
   return (
     <div className={`min-h-[100dvh] h-[100dvh] max-h-[100dvh] w-full max-w-full flex flex-col justify-between relative overflow-hidden transition-colors duration-500 ${
