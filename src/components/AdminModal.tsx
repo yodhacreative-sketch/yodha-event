@@ -1742,6 +1742,121 @@ export const AdminModal: React.FC<AdminModalProps> = ({
               )}
 
               {/* Tab 5: Session History */}
+              {activeTab === "recap" && (
+                <div className="space-y-4 max-w-3xl">
+                  {/* Ringkasan Atas */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="p-4 rounded-xl bg-stone-900/80 border border-emerald-500/30">
+                      <div className="text-xs text-stone-400 mb-1">Total Print Foto</div>
+                      <div className="text-3xl font-black text-emerald-400 font-mono">
+                        {printRecap.totalPrints}x
+                      </div>
+                    </div>
+                    <div className="p-4 rounded-xl bg-stone-900/80 border border-emerald-500/30">
+                      <div className="text-xs text-stone-400 mb-1">Total Uang Masuk</div>
+                      <div className="text-3xl font-black text-emerald-300 font-mono">
+                        Rp {(printRecap.totalPrints * printRecap.pricePerPrint).toLocaleString("id-ID")}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Pengaturan Harga & Reset */}
+                  <div className="p-4 rounded-xl bg-stone-900/70 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                      <label className="block text-xs font-medium text-stone-300 mb-1">
+                        Harga Per 1x Print (Rp)
+                      </label>
+                      <input
+                        type="number"
+                        min={0}
+                        step={1000}
+                        value={printRecap.pricePerPrint}
+                        onChange={(e) => {
+                          const updated = updatePrintPrice(Number(e.target.value));
+                          setPrintRecap(updated);
+                        }}
+                        className="w-44 px-3 py-2 rounded-lg bg-stone-950 border border-emerald-500/30 text-white text-sm font-mono"
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (window.confirm("Reset semua hitungan recap print menjadi 0?")) {
+                          setPrintRecap(resetPrintRecap());
+                          showToast("✓ Recap print berhasil di-reset!");
+                        }
+                      }}
+                      className="px-4 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-xs font-semibold cursor-pointer self-start sm:self-end"
+                    >
+                      Reset Recap
+                    </button>
+                  </div>
+
+                  {/* Tabel Riwayat Print */}
+                  <div className="rounded-xl bg-stone-900/70 border border-white/10 overflow-hidden">
+                    <div className="overflow-x-auto max-h-72 overflow-y-auto">
+                      <table className="w-full text-left border-collapse text-xs">
+                        <thead className="bg-stone-950/90 text-stone-300 uppercase tracking-wider sticky top-0">
+                          <tr>
+                            <th className="py-2.5 px-3 border-b border-white/10">No</th>
+                            <th className="py-2.5 px-3 border-b border-white/10">Waktu</th>
+                            <th className="py-2.5 px-3 border-b border-white/10 text-center">Jumlah Print</th>
+                            <th className="py-2.5 px-3 border-b border-white/10 text-right">Uang Masuk</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-white/5">
+                          {printRecap.logs.length === 0 ? (
+                            <tr>
+                              <td colSpan={4} className="py-8 text-center text-stone-500">
+                                Belum ada riwayat print di event ini.
+                              </td>
+                            </tr>
+                          ) : (
+                            printRecap.logs.map((log, idx) => (
+                              <tr key={log.id} className="hover:bg-white/5 transition-colors">
+                                <td className="py-2.5 px-3 text-stone-400 font-mono">
+                                  {printRecap.logs.length - idx}
+                                </td>
+                                <td className="py-2.5 px-3 text-stone-300 font-mono">
+                                  {new Date(log.timestamp).toLocaleString("id-ID", {
+                                    day: "2-digit",
+                                    month: "2-digit",
+                                    hour: "2-digit",
+                                    minute: "2-digit",
+                                    second: "2-digit",
+                                  })}
+                                </td>
+                                <td className="py-2.5 px-3 text-center text-stone-200 font-semibold">
+                                  {log.copies}x
+                                </td>
+                                <td className="py-2.5 px-3 text-right text-emerald-400 font-mono font-bold">
+                                  Rp {log.amount.toLocaleString("id-ID")}
+                                </td>
+                              </tr>
+                            ))
+                          )}
+                        </tbody>
+                        {printRecap.logs.length > 0 && (
+                          <tfoot className="bg-stone-950/90 font-bold border-t border-emerald-500/30">
+                            <tr>
+                              <td colSpan={2} className="py-2.5 px-3 text-stone-200">
+                                TOTAL
+                              </td>
+                              <td className="py-2.5 px-3 text-center text-emerald-400 font-mono">
+                                {printRecap.totalPrints}x
+                              </td>
+                              <td className="py-2.5 px-3 text-right text-emerald-300 font-mono">
+                                Rp {(printRecap.totalPrints * printRecap.pricePerPrint).toLocaleString("id-ID")}
+                              </td>
+                            </tr>
+                          </tfoot>
+                        )}
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               {activeTab === "history" && (
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
